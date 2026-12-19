@@ -93,8 +93,8 @@ I solo backpack, make landscape photos, and read a lot of fiction.
 ## Open source
 
 <div class="startup-entry">
-<a href="https://github.com/skyfallsin/agenthook" class="startup-logo"><img src="/images/logos/agenthook.jpg" alt="agenthook" class="logo-padded"></a>
-<div class="startup-text"><strong><a href="https://github.com/skyfallsin/agenthook">agenthook</a></strong> — A webhook inbox for coding agents. GitHub Actions, long-running services, and other agents can send an update into the session that needs it. <a href="/2026/09/14/agenthook.html">Blog post</a>.</div>
+<a href="https://github.com/jo-inc/camofox-browser" class="startup-logo"><img src="/images/logos/camofox.png" alt="camofox-browser" class="logo-padded"></a>
+<div class="startup-text"><strong><a href="https://github.com/jo-inc/camofox-browser">camofox-browser</a></strong> — Headless browser that doesn't get blocked. C++ fingerprint spoofing via <a href="https://camoufox.com">Camoufox</a>. <a href="/2026/02/10/camofox-browser-deep-dive.html">Blog post</a>.</div>
 </div>
 
 <div class="startup-entry">
@@ -103,13 +103,8 @@ I solo backpack, make landscape photos, and read a lot of fiction.
 </div>
 
 <div class="startup-entry">
-<a href="https://github.com/skyfallsin/ane.cpp" class="startup-logo"><img src="/images/logos/ane-cpp.png" alt="ane.cpp" class="logo-padded"></a>
-<div class="startup-text"><strong><a href="https://github.com/skyfallsin/ane.cpp">ane.cpp</a></strong> — LLM inference on Apple's Neural Engine, bypassing CoreML. Companion <a href="https://github.com/skyfallsin/apple-neural-engine-field-guide">field guide</a> documents 40+ ANE experiments. <a href="/2026/03/30/apple-neural-engine-local-llm-agents.html">Blog post</a>.</div>
-</div>
-
-<div class="startup-entry">
-<a href="https://github.com/jo-inc/camofox-browser" class="startup-logo"><img src="/images/logos/camofox.png" alt="camofox-browser" class="logo-padded"></a>
-<div class="startup-text"><strong><a href="https://github.com/jo-inc/camofox-browser">camofox-browser</a></strong> — Headless browser that doesn't get blocked. C++ fingerprint spoofing via <a href="https://camoufox.com">Camoufox</a>. <a href="/2026/02/10/camofox-browser-deep-dive.html">Blog post</a>.</div>
+<a href="https://github.com/jo-inc/pi-mem" class="startup-logo"><img src="/images/logos/pi-mem.png" alt="pi-mem" class="logo-padded theme-img-light"><img src="/images/logos/pi-mem-dark.png" alt="pi-mem" class="logo-padded theme-img-dark"></a>
+<div class="startup-text"><strong><a href="https://github.com/jo-inc/pi-mem">pi-mem</a></strong> — Persistent memory for <a href="https://pi.dev/">pi</a>. Three tiers of plain Markdown, no vector DB. <a href="/2026/02/11/pi-mem.html">Blog post</a>.</div>
 </div>
 
 <div class="startup-entry">
@@ -118,8 +113,13 @@ I solo backpack, make landscape photos, and read a lot of fiction.
 </div>
 
 <div class="startup-entry">
-<a href="https://github.com/jo-inc/pi-mem" class="startup-logo"><img src="/images/logos/pi-mem.png" alt="pi-mem" class="logo-padded theme-img-light"><img src="/images/logos/pi-mem-dark.png" alt="pi-mem" class="logo-padded theme-img-dark"></a>
-<div class="startup-text"><strong><a href="https://github.com/jo-inc/pi-mem">pi-mem</a></strong> — Persistent memory for <a href="https://pi.dev/">pi</a>. Three tiers of plain Markdown, no vector DB. <a href="/2026/02/11/pi-mem.html">Blog post</a>.</div>
+<a href="https://github.com/skyfallsin/ane.cpp" class="startup-logo"><img src="/images/logos/ane-cpp.png" alt="ane.cpp" class="logo-padded"></a>
+<div class="startup-text"><strong><a href="https://github.com/skyfallsin/ane.cpp">ane.cpp</a></strong> — LLM inference on Apple's Neural Engine, bypassing CoreML. Companion <a href="https://github.com/skyfallsin/apple-neural-engine-field-guide">field guide</a> documents 40+ ANE experiments. <a href="/2026/03/30/apple-neural-engine-local-llm-agents.html">Blog post</a>.</div>
+</div>
+
+<div class="startup-entry">
+<a href="https://github.com/skyfallsin/agenthook" class="startup-logo"><img src="/images/logos/agenthook.jpg" alt="agenthook" class="logo-padded"></a>
+<div class="startup-text"><strong><a href="https://github.com/skyfallsin/agenthook">agenthook</a></strong> — A webhook inbox for coding agents. GitHub Actions, long-running services, and other agents can send an update into the session that needs it. <a href="/2026/09/14/agenthook.html">Blog post</a>.</div>
 </div>
 
 <script>
