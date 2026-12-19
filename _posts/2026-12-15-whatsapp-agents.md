@@ -6,7 +6,7 @@ published: true
 description: "Every way to put a non-Muse agent inside Whatsapp as of Dec '26, and where each one dead-ends."
 ---
 
-Notes from the trenches integrating messengers into [Jo](https://askjo.ai) as of Dec '26, the Whatsapp edition.
+Originally posted [on X](https://x.com/pradeep24/status/2132864120424992893).
 
 ### Your agent acting as you on Whatsapp
 
