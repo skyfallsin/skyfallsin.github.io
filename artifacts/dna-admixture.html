@@ -96,6 +96,51 @@ section.tldr p {
   padding-left: 12px;
   margin-left: 0;
 }
+svg.paths {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 4px 0 10px;
+  overflow: visible;
+}
+svg.paths .route {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+svg.paths .route.south { stroke: light-dark(#b8860b, #d4a72c); animation: drawSouth 11s ease-in-out infinite; }
+svg.paths .route.north { stroke: light-dark(#3d6fb4, #74a6ea); animation: drawNorth 11s ease-in-out infinite; }
+svg.paths .node { fill: var(--muted); }
+svg.paths .node.origin { fill: light-dark(#b8860b, #d4a72c); }
+svg.paths .node.dest { fill: light-dark(#3d6fb4, #74a6ea); }
+svg.paths .place { fill: CanvasText; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; }
+svg.paths .lbl { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; }
+svg.paths .lbl.south { fill: light-dark(#8a6508, #d4a72c); }
+svg.paths .lbl.north { fill: light-dark(#2d5a8a, #74a6ea); }
+@keyframes drawSouth {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  3% { opacity: 1; }
+  5% { stroke-dashoffset: 1; }
+  34% { stroke-dashoffset: 0; }
+  90% { stroke-dashoffset: 0; opacity: 1; }
+  97% { opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+@keyframes drawNorth {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  40% { stroke-dashoffset: 1; opacity: 0; }
+  44% { opacity: 1; }
+  74% { stroke-dashoffset: 0; }
+  90% { stroke-dashoffset: 0; opacity: 1; }
+  97% { opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  svg.paths .route { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}
 details.calc {
   border-top: 1px solid light-dark(#e2ddcf, #343026);
   padding: 6px 0;
@@ -199,8 +244,27 @@ footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
 <p>The <button type="button" class="term" popovertarget="t58" style="anchor-name:--a58">steppe</button><span popover id="t58" class="def" style="position-anchor:--a58">The grasslands running across Central Asia and north of the Black and Caspian seas; home of the Bronze Age herders whose descendants spread into South Asia.</span> came last and thinnest: Bronze Age herders a few thousand years ago, a small top layer carrying the paternal <button type="button" class="term" popovertarget="t59" style="anchor-name:--a59">R1a1a</button><span popover id="t59" class="def" style="position-anchor:--a59">The paternal Y-chromosome haplogroup confirmed from the raw data (R-M198, also M512, M17, M514).</span>.</p>
 </section>
 <section>
+<h2>The two lines, drawn</h2>
+<svg class="paths" viewBox="0 0 640 300" role="img"
+  aria-label="The two lines I can trace, both leaving Africa. The maternal line hugs the southern coast to India; the paternal line loops north to the steppe before coming down.">
+  <path class="route south" pathLength="1" d="M80,200 C 200,258 360,258 548,214"/>
+  <path class="route north" pathLength="1" d="M80,200 C 150,104 292,52 372,54 C 452,56 494,150 548,214"/>
+  <circle class="node origin" cx="80" cy="200" r="4.5"/>
+  <circle class="node" cx="372" cy="54" r="3.5"/>
+  <circle class="node" cx="392" cy="150" r="3"/>
+  <circle class="node dest" cx="548" cy="214" r="4.5"/>
+  <text class="place" x="80" y="224" text-anchor="middle">Africa</text>
+  <text class="place" x="372" y="42" text-anchor="middle">Steppe</text>
+  <text class="place" x="404" y="154" text-anchor="start">Iranian plateau</text>
+  <text class="place" x="548" y="238" text-anchor="middle">South Asia</text>
+  <text class="lbl south" x="300" y="278" text-anchor="middle">maternal · M5a2a</text>
+  <text class="lbl north" x="214" y="96" text-anchor="middle">paternal · R1a1a</text>
+</svg>
+<p class="muted">The two lines I can trace, both leaving Africa. The maternal line hugs the southern coast to India; the paternal line loops north to the <button type="button" class="term" popovertarget="t60" style="anchor-name:--a60">steppe</button><span popover id="t60" class="def" style="position-anchor:--a60">The grasslands running across Central Asia and north of the Black and Caspian seas; home of the Bronze Age herders whose descendants spread into South Asia.</span> before coming down.</p>
+</section>
+<section>
 <h2>Every calculator</h2>
-<p class="muted">The same <button type="button" class="term" popovertarget="t60" style="anchor-name:--a60">raw file</button><span popover id="t60" class="def" style="position-anchor:--a60">The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.</span> through all 27 calculators in the stack. They disagree on labels and resolution but agree on the shape: a large <button type="button" class="term" popovertarget="t61" style="anchor-name:--a61">South-Indian</button><span popover id="t61" class="def" style="position-anchor:--a61">HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.</span>/<button type="button" class="term" popovertarget="t62" style="anchor-name:--a62">ASI</button><span popover id="t62" class="def" style="position-anchor:--a62">Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</span> base with a West-Eurasian/<button type="button" class="term" popovertarget="t63" style="anchor-name:--a63">ANI</button><span popover id="t63" class="def" style="position-anchor:--a63">Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</span> minority and only trace <button type="button" class="term" popovertarget="t64" style="anchor-name:--a64">East Eurasian</button><span popover id="t64" class="def" style="position-anchor:--a64">Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</span>. Tap a <button type="button" class="term" popovertarget="t65" style="anchor-name:--a65">calculator</button><span popover id="t65" class="def" style="position-anchor:--a65">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span> to open it.</p>
+<p class="muted">The same <button type="button" class="term" popovertarget="t61" style="anchor-name:--a61">raw file</button><span popover id="t61" class="def" style="position-anchor:--a61">The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.</span> through all 27 calculators in the stack. They disagree on labels and resolution but agree on the shape: a large <button type="button" class="term" popovertarget="t62" style="anchor-name:--a62">South-Indian</button><span popover id="t62" class="def" style="position-anchor:--a62">HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.</span>/<button type="button" class="term" popovertarget="t63" style="anchor-name:--a63">ASI</button><span popover id="t63" class="def" style="position-anchor:--a63">Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</span> base with a West-Eurasian/<button type="button" class="term" popovertarget="t64" style="anchor-name:--a64">ANI</button><span popover id="t64" class="def" style="position-anchor:--a64">Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</span> minority and only trace <button type="button" class="term" popovertarget="t65" style="anchor-name:--a65">East Eurasian</button><span popover id="t65" class="def" style="position-anchor:--a65">Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</span>. Tap a <button type="button" class="term" popovertarget="t66" style="anchor-name:--a66">calculator</button><span popover id="t66" class="def" style="position-anchor:--a66">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span> to open it.</p>
 <details class="calc">
 <summary><span class="cname">K7b</span><span class="ctop">South Asian 69.7%</span></summary>
 <p class="muted note">Seven broad continental components.</p>
@@ -587,7 +651,7 @@ footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
 <section>
 <h2>Coverage</h2>
 <table>
-<caption>Raw file SNPs matched to each <button type="button" class="term" popovertarget="t66" style="anchor-name:--a66">calculator</button><span popover id="t66" class="def" style="position-anchor:--a66">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span>’s <button type="button" class="term" popovertarget="t67" style="anchor-name:--a67">reference panel</button><span popover id="t67" class="def" style="position-anchor:--a67">The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.</span>.</caption>
+<caption>Raw file SNPs matched to each <button type="button" class="term" popovertarget="t67" style="anchor-name:--a67">calculator</button><span popover id="t67" class="def" style="position-anchor:--a67">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span>’s <button type="button" class="term" popovertarget="t68" style="anchor-name:--a68">reference panel</button><span popover id="t68" class="def" style="position-anchor:--a68">The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.</span>.</caption>
 <thead><tr><th scope="col">Model</th><th scope="col" class="num">Matched</th><th scope="col" class="num">Panel</th><th scope="col" class="num">Coverage</th></tr></thead>
 <tbody>
 <tr><th scope="row"><button type="button" class="term" popovertarget="t21" style="anchor-name:--a21">HarappaWorld</button><span popover id="t21" class="def" style="position-anchor:--a21">An admixture calculator with 16 components and a panel aimed at South Asian ancestry.</span></th><td class="num">188,097</td><td class="num">188,173</td><td class="num">100.0%</td></tr>
@@ -599,7 +663,7 @@ footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
 </section>
 <section>
 <h2>Method and limits</h2>
-<p>A quick <button type="button" class="term" popovertarget="t68" style="anchor-name:--a68">maximum-likelihood</button><span popover id="t68" class="def" style="position-anchor:--a68">A fit that picks the proportions making the observed genotypes most probable under the panel.</span> fit, not a peer-reviewed <button type="button" class="term" popovertarget="t69" style="anchor-name:--a69">ADMIXTURE</button><span popover id="t69" class="def" style="position-anchor:--a69">The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</span> study. The big shares are solid; anything near 1% is noise.</p>
+<p>A quick <button type="button" class="term" popovertarget="t69" style="anchor-name:--a69">maximum-likelihood</button><span popover id="t69" class="def" style="position-anchor:--a69">A fit that picks the proportions making the observed genotypes most probable under the panel.</span> fit, not a peer-reviewed <button type="button" class="term" popovertarget="t70" style="anchor-name:--a70">ADMIXTURE</button><span popover id="t70" class="def" style="position-anchor:--a70">The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</span> study. The big shares are solid; anything near 1% is noise.</p>
 </section>
 </main>
 </body>
