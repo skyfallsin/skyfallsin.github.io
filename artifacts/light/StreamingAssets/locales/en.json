@@ -1,0 +1,154 @@
+{
+  "lang": "en",
+  "app_name": "LIGHT",
+  "ui": {
+    "start_keyboard": "Press the up arrow.",
+    "start_touch": "Tap.",
+    "you_are_here": "You are here",
+    "back_to_present": "←  Back to the present",
+    "speed_imperial": "186,000 miles",
+    "speed_metric": "300,000 kilometers"
+  },
+  "clock": {
+    "years": "Light from {0} years ago",
+    "thousand": "Light from {0} thousand years ago",
+    "million": "Light from {0} million years ago",
+    "billion": "Light from {0} billion years ago"
+  },
+  "opening": [
+    {
+      "title": "",
+      "body": "Light particles travel at <i>c</i>, the speed of light. That's {speed_of_light} per second. It takes a while to reach us.",
+      "credit": ""
+    },
+    {
+      "title": "Earth",
+      "body": "We see Earth as it was milliseconds ago when we look at it from satellites.",
+      "credit": ""
+    },
+    {
+      "title": "Our Sun",
+      "body": "We see & feel sunlight from eight minutes ago.",
+      "credit": ""
+    },
+    {
+      "title": "Proxima Centauri",
+      "body": "Our next closest star in our galaxy. We see it as it was just over four years ago.",
+      "credit": ""
+    },
+    {
+      "title": "Our Milky Way",
+      "body": "Billions of stars in our galaxy.",
+      "credit": ""
+    },
+    {
+      "title": "26,000 years",
+      "body": "is how long it takes for light from the center of our Milky Way to reach us.",
+      "credit": ""
+    },
+    {
+      "title": "Billions of galaxies",
+      "body": "That tiny spiral is our Milky Way, and it has friends, each with billions of stars and planets.",
+      "credit": ""
+    }
+  ],
+  "statements": [
+    "We have a new telescope in space called Roman, from NASA.",
+    "We pointed it at just a small part of the sky, and started capturing light over long periods of time.",
+    "And we got back galaxies as far as we can possibly see.",
+    "This is the “Deep Field.”"
+  ],
+  "reveal": [
+    {
+      "text": "Remember, light takes a while to reach us. The deepest galaxies in this deep field photo show light from billions of years ago. Now we're going to travel back in time.",
+      "credit": ""
+    }
+  ],
+  "beats": [
+    {
+      "band_ly": "0 900",
+      "steps": 3,
+      "head": "Look for the spikes",
+      "body": "The spiky stars are in our Milky Way. The smudges behind them are galaxies."
+    },
+    {
+      "band_ly": "900 10000",
+      "steps": 3,
+      "head": "Still inside our Milky Way",
+      "body": "When this light left these stars, the last ice age was ending, and people were first learning to farm."
+    },
+    {
+      "band_ly": "10000 20000",
+      "steps": 3,
+      "head": "The ice age",
+      "body": "Mammoths roamed our Earth, and people painted cave walls."
+    },
+    {
+      "band_ly": "20000 100000",
+      "steps": 3,
+      "head": "Leaving our galaxy",
+      "body": "The outer edge of our Milky Way. Neanderthals were still alive when this light started moving."
+    },
+    {
+      "band_ly": "100000 2000000",
+      "steps": 1,
+      "head": "The empty gap",
+      "body": "Outside our Milky Way, in the open space between galaxies. Early humans walked our Earth when this light left."
+    },
+    {
+      "band_ly": "2000000 7700000",
+      "steps": 1,
+      "head": "Open space",
+      "body": "Still empty, with almost nothing here."
+    },
+    {
+      "band_ly": "7700000 16000000",
+      "steps": 1,
+      "head": "Between galaxies",
+      "body": "Emptiness between our galaxy and the nearest galaxies in this patch of sky."
+    },
+    {
+      "band_ly": "16000000 66000000",
+      "steps": 2,
+      "head": "Galaxies ahead",
+      "body": "The gap is ending. Hundreds of thousands of galaxies are coming into view, each with billions more stars and planets."
+    },
+    {
+      "band_ly": "66000000 140000000",
+      "steps": 1,
+      "head": "Dinosaurs walked on Earth",
+      "body": "The asteroid that killed them hit 66 million years ago."
+    },
+    {
+      "band_ly": "140000000 1200000000",
+      "steps": 12,
+      "head": "'Abell 3128'",
+      "body": "A cluster of a few hundred galaxies, 800 million years back. Life on our Earth was just microbes and algae."
+    },
+    {
+      "band_ly": "1200000000 4600000000",
+      "steps": 10,
+      "head": "The deep field",
+      "body": "Most of the galaxies we saw at the beginning of our journey are still ahead!"
+    },
+    {
+      "band_ly": "4600000000 8500000000",
+      "steps": 5,
+      "head": "Older than our Sun",
+      "body": "Before our Sun and Earth even existed, 4.6 billion years ago."
+    },
+    {
+      "band_ly": "8500000000 9900000000",
+      "steps": 2,
+      "head": "The young universe",
+      "body": "Our universe is 13.8 billion years old. Here, you are already looking back past two-thirds of all time."
+    },
+    {
+      "band_ly": "9900000000 max",
+      "steps": 1,
+      "head": "Almost the beginning",
+      "body": "You are looking nearly all the way back to the Big Bang. Every faint speck ahead is an entire galaxy, from the dawn of our universe. Wild, right?"
+    }
+  ],
+  "outro": []
+}
