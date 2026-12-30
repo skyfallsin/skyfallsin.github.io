@@ -569,6 +569,94 @@
     .tldr ul { margin: 0; padding-left: 1.1em; }
     .tldr li { font-size: 1rem; line-height: 1.6; }
 
+    /* ─── Pradeep's note + artifact ────────────────────── */
+    .pradeep-note {
+      margin: 0 0 var(--s-7);
+      padding: 0 0 0 var(--s-5);
+      border-left: 3px solid var(--rule);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    .pradeep-note p:last-child { margin-bottom: 0; }
+    .pradeep-note strong:first-child {
+      font-family: var(--label);
+      font-weight: 700;
+      font-stretch: 76%;
+      letter-spacing: -0.01em;
+    }
+
+    .artifact {
+      margin: var(--s-7) 0 0;
+      padding: var(--s-5) 0 0;
+      border-top: 1px solid var(--rule);
+    }
+    .artifact-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-3);
+      margin-bottom: var(--s-4);
+    }
+    .artifact-label {
+      font-family: var(--code);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.15em 0.45em;
+    }
+    .artifact-kind {
+      font-family: var(--code);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .artifact-summary {
+      font-family: var(--code);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin: 0 0 var(--s-6);
+    }
+    .artifact-body {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .artifact-body h2 { font-size: 1.45rem; margin: var(--s-6) 0 var(--s-3); }
+    .artifact-body h3 { font-size: 1.1rem; margin: var(--s-5) 0 var(--s-2); }
+    .artifact-body p, .artifact-body ul, .artifact-body ol { margin-bottom: var(--s-4); }
+    .artifact-body blockquote { font-size: 1.15rem; padding-left: var(--s-4); }
+    .artifact-provenance {
+      margin-top: var(--s-6);
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--border);
+      font-family: var(--code);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .artifact-provenance-label {
+      font-family: var(--code);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 var(--s-3);
+    }
+    .artifact-provenance dl { margin: 0; }
+    .artifact-provenance dl > div {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: var(--s-3);
+      padding: 0.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .artifact-provenance dl > div:last-child { border-bottom: 0; }
+    .artifact-provenance dt { font-weight: 400; color: var(--text-muted); }
+    .artifact-provenance dd { margin: 0; color: var(--text); word-break: break-word; }
+    .artifact-provenance dd a { color: var(--text); }
+
     .footnotes {
       margin-top: var(--s-8);
       padding-top: var(--s-4);
@@ -733,6 +821,7 @@
     article h3 { font-size: 1.35rem; letter-spacing: 0; margin: var(--s-6) 0 var(--s-2); }
     article blockquote { font-size: 1.25rem; font-weight: 600; font-stretch: 85%; line-height: 1.3; border-left-width: 3px; }
     .tldr { border-left-width: 3px; }
+    .artifact { border-top-width: 3px; }
     .related-posts { margin-top: var(--s-8); border-top-width: 3px; }
     .badges { margin-top: var(--s-7); padding-top: var(--s-4); }
     pre, code, article img, .post-hero img, .startup-logo img { border-radius: 0; }

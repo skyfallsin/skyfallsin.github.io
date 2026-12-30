@@ -19,7 +19,34 @@ layout: default
       {% endif %}
     </figure>
     {% endif %}
+    {% if page.artifact %}
+    {% if page.note and page.note != "" %}
+    <div class="pradeep-note">
+      {{ page.note | prepend: "**Pradeep's note —** " | markdownify }}
+    </div>
+    {% endif %}
+    <section class="artifact">
+      <header class="artifact-head">
+        <span class="artifact-label">Artifact</span>
+        <span class="artifact-kind">{{ page.artifact.kind | default: "secondary source" }}</span>
+      </header>
+      {% if page.artifact.summary %}<p class="artifact-summary">{{ page.artifact.summary }}</p>{% endif %}
+      <div class="artifact-body">
+        {{ content }}
+      </div>
+      <footer class="artifact-provenance">
+        <h4 class="artifact-provenance-label">How this was generated</h4>
+        <dl>
+          {% if page.artifact.generated %}<div><dt>Generated</dt><dd><time datetime="{{ page.artifact.generated | date_to_xmlschema }}">{{ page.artifact.generated | date: "%-d %b %Y" }}</time></dd></div>{% endif %}
+          {% if page.artifact.model %}<div><dt>Model</dt><dd>{{ page.artifact.model }}</dd></div>{% endif %}
+          {% if page.artifact.method %}<div><dt>Method</dt><dd>{{ page.artifact.method }}</dd></div>{% endif %}
+          {% if page.artifact.sources %}{% for s in page.artifact.sources %}<div><dt>Source</dt><dd><a href="{{ s.url }}">{{ s.title | default: s.url }}</a>{% if s.note %} — {{ s.note }}{% endif %}</dd></div>{% endfor %}{% endif %}
+        </dl>
+      </footer>
+    </section>
+    {% else %}
     {{ content }}
+    {% endif %}
   </article>
 </div>
 <script>
