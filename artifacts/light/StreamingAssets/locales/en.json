@@ -2,8 +2,13 @@
   "lang": "en",
   "app_name": "LIGHT",
   "ui": {
-    "start_keyboard": "Press the up arrow.",
-    "start_touch": "Tap.",
+    "start_keyboard": "Press the up arrow on your keyboard to start.",
+    "start_touch": "Tap the screen to start.",
+    "continue_keyboard": "Press the up arrow to continue.",
+    "continue_touch": "Tap to continue.",
+    "headphones": "Best with headphones.",
+    "rotate_phone": "Turn your phone sideways.",
+    "rotate_done": "Perfect.",
     "you_are_here": "You are here",
     "back_to_present": "←  Back to the present",
     "speed_imperial": "186,000 miles",
@@ -60,49 +65,25 @@
   ],
   "reveal": [
     {
-      "text": "Remember, light takes a while to reach us. The deepest galaxies in this deep field photo show light from billions of years ago. Now we're going to travel back in time.",
+      "text": "Remember, light takes a while to reach us. The faintest galaxies in this deep field photo show light from billions of years ago. Now we're going to travel back in time. ",
       "credit": ""
     }
   ],
   "beats": [
     {
-      "band_ly": "0 900",
+      "band_ly": "0 10000",
       "steps": 3,
-      "head": "Look for the spikes",
-      "body": "The spiky stars are in our Milky Way. The smudges behind them are galaxies."
+      "head": "Inside our Milky Way",
+      "body": "Every spiky star here is in our own galaxy. This light left after people first learned to farm."
     },
     {
-      "band_ly": "900 10000",
-      "steps": 3,
-      "head": "Still inside our Milky Way",
-      "body": "When this light left these stars, the last ice age was ending, and people were first learning to farm."
-    },
-    {
-      "band_ly": "10000 20000",
+      "band_ly": "10000 100000",
       "steps": 3,
       "head": "The ice age",
       "body": "Mammoths roamed our Earth, and people painted cave walls."
     },
     {
-      "band_ly": "20000 100000",
-      "steps": 3,
-      "head": "Leaving our galaxy",
-      "body": "The outer edge of our Milky Way. Neanderthals were still alive when this light started moving."
-    },
-    {
-      "band_ly": "100000 2000000",
-      "steps": 1,
-      "head": "The empty gap",
-      "body": "Outside our Milky Way, in the open space between galaxies. Early humans walked our Earth when this light left."
-    },
-    {
-      "band_ly": "2000000 7700000",
-      "steps": 1,
-      "head": "Open space",
-      "body": "Still empty, with almost nothing here."
-    },
-    {
-      "band_ly": "7700000 16000000",
+      "band_ly": "100000 16000000",
       "steps": 1,
       "head": "Between galaxies",
       "body": "Emptiness between our galaxy and the nearest galaxies in this patch of sky."
@@ -141,13 +122,13 @@
       "band_ly": "8500000000 9900000000",
       "steps": 2,
       "head": "The young universe",
-      "body": "Our universe is 13.8 billion years old. Here, you are already looking back past two-thirds of all time."
+      "body": "Our universe is 13.8 billion years old. Here, you are already looking back nearly two-thirds of all time."
     },
     {
       "band_ly": "9900000000 max",
       "steps": 1,
       "head": "Almost the beginning",
-      "body": "You are looking nearly all the way back to the Big Bang. Every faint speck ahead is an entire galaxy, from the dawn of our universe. Wild, right?"
+      "body": "You are looking nearly all the way back to the Big Bang. Every faint speck ahead is an entire galaxy, from the dawn of our universe."
     }
   ],
   "outro": []

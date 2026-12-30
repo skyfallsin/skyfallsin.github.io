@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Home</title>
+    <title>LIGHT</title>
     <style>
       html, body {
         margin: 0;
@@ -48,12 +48,79 @@
         background: rgba(255, 255, 255, 0.78);
         transition: width 0.15s ease;
       }
+      #gate {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 32px;
+        box-sizing: border-box;
+        background: #000;
+        color: rgba(255, 255, 255, 0.86);
+        font: 20px/1.35 Georgia, serif;
+        text-align: center;
+        transition: opacity 0.4s ease;
+      }
+      #gate.on { display: flex; }
+      #gate-phone {
+        width: 34px;
+        height: 60px;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        animation: turn 2.4s ease-in-out infinite;
+      }
+      #gate.done #gate-phone { animation: none; transform: rotate(90deg); }
+      #gate-note { font-size: 15px; color: rgba(255, 255, 255, 0.6); }
+      @keyframes turn {
+        0%, 25% { transform: rotate(0deg); }
+        60%, 100% { transform: rotate(90deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #gate-phone { animation: none; }
+      }
+      #outbound-links {
+        position: fixed;
+        right: 28px;
+        bottom: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+        z-index: 20;
+        pointer-events: none;
+      }
+      #outbound-links a {
+        pointer-events: auto;
+        padding: 7px 15px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.11);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: rgba(242, 245, 252, 0.94);
+        text-decoration: none;
+        font: 14px/1.2 Georgia, serif;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      #outbound-links a:hover {
+        background: rgba(255, 255, 255, 0.24);
+        color: #fff;
+      }
     </style>
   </head>
   <body>
     <canvas id="unity-canvas" tabindex="0"></canvas>
+    <div id="outbound-links" aria-live="polite"></div>
+    <div id="gate" role="status" aria-live="polite">
+      <div id="gate-phone" aria-hidden="true"></div>
+      <div id="gate-text">Turn your phone sideways.</div>
+      <div id="gate-note">Best with headphones.</div>
+    </div>
     <div id="loading">
-      <div id="loading-title">Home</div>
+      <div id="loading-title">LIGHT</div>
       <div id="bar-wrap"><div id="bar"></div></div>
     </div>
     <script src="Build/WebGL.loader.js"></script>
@@ -62,6 +129,46 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
+      // Phones in portrait: ask for a turn, confirm it, then carry on. The
+      // player starts only in landscape, because its layout is fixed to the
+      // shape of the screen it starts on.
+      const gate = document.querySelector("#gate");
+      const gateText = document.querySelector("#gate-text");
+      const gateNote = document.querySelector("#gate-note");
+      let ui = { rotate_phone: "Turn your phone sideways.", rotate_done: "Perfect.", headphones: "Best with headphones." };
+      const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+      const isPortrait = () => innerHeight > innerWidth;
+      let gateTimer = 0, started = false, startUnity = () => {};
+      function paintGate() {
+        gateText.textContent = gate.classList.contains("done") ? ui.rotate_done : ui.rotate_phone;
+        gateNote.textContent = ui.headphones;
+      }
+      function checkGate() {
+        if (!isPhone) return;
+        clearTimeout(gateTimer);
+        if (isPortrait()) {
+          gate.classList.remove("done");
+          gate.classList.add("on");
+          gate.style.opacity = "1";
+          paintGate();
+          return;
+        }
+        if (!started) { started = true; startUnity(); }
+        if (!gate.classList.contains("on")) return;
+        gate.classList.add("done");
+        paintGate();
+        gateTimer = setTimeout(() => {
+          gate.style.opacity = "0";
+          gateTimer = setTimeout(() => gate.classList.remove("on", "done"), 420);
+        }, 1400);
+      }
+      // Taps on the gate must not reach the player underneath.
+      for (const type of ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "mouseup", "click"]) {
+        gate.addEventListener(type, (e) => e.stopPropagation());
+      }
+      addEventListener("resize", checkGate);
+      addEventListener("orientationchange", () => setTimeout(checkGate, 250));
+
       // Sync page title and loading label from the active locale file.
       const langParam = new URLSearchParams(location.search).get("lang");
       const lang = (langParam || (navigator.language || "en").split("-")[0]).toLowerCase().replace(/[^a-z0-9-]/g, "") || "en";
@@ -69,6 +176,10 @@
         .then((r) => (r.ok ? r : fetch("StreamingAssets/locales/en.json")))
         .then((r) => (r.ok ? r.json() : null))
         .then((loc) => {
+          if (loc && loc.ui) {
+            ui = Object.assign(ui, loc.ui);
+            paintGate();
+          }
           if (loc && loc.app_name) {
             document.title = loc.app_name;
             const el = document.querySelector("#loading-title");
@@ -80,15 +191,39 @@
       const canvas = document.querySelector("#unity-canvas");
       const loading = document.querySelector("#loading");
       const bar = document.querySelector("#bar");
+      const linksEl = document.querySelector("#outbound-links");
 
-      createUnityInstance(canvas, {
+      // Real HTML <a> links driven from Unity whenever the active text contains
+      // Markdown links [label](url). Works on Safari/iOS without popup blocking.
+      window.__lightSetLinks = (json) => {
+        linksEl.innerHTML = "";
+        let data;
+        try { data = JSON.parse(json); } catch { return; }
+        const items = (data && data.items) || [];
+        for (const item of items) {
+          if (!item || !item.url || !item.label) continue;
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.textContent = item.label + " ↗";
+          if (/^https?:\/\//i.test(item.url)) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          a.addEventListener("pointerdown", (e) => e.stopPropagation());
+          a.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+          a.addEventListener("touchend", (e) => e.stopPropagation(), { passive: true });
+          linksEl.appendChild(a);
+        }
+      };
+
+      startUnity = () => createUnityInstance(canvas, {
         arguments: [],
         dataUrl: "Build/WebGL.data.unityweb",
         frameworkUrl: "Build/WebGL.framework.js.unityweb",
         codeUrl: "Build/WebGL.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Pradeep Elankumaran",
-        productName: "Home",
+        productName: "LIGHT",
         productVersion: "0.1.0",
       }, (progress) => {
         bar.style.width = Math.round(progress * 100) + "%";
@@ -99,6 +234,15 @@
       }).catch((message) => {
         loading.textContent = "Failed to load: " + message;
       });
+
+      if (isPhone && isPortrait()) {
+        // Warm the browser cache while waiting for the turn.
+        for (const file of ["data", "framework.js", "wasm"]) fetch(`Build/WebGL.${file}.unityweb`).catch(() => {});
+        checkGate();
+      } else {
+        started = true;
+        startUnity();
+      }
     </script>
   </body>
 </html>
