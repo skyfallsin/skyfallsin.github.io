@@ -23,7 +23,7 @@
   "opening": [
     {
       "title": "",
-      "body": "Light particles travel at <i>c</i>, the speed of light. That's {speed_of_light} per second. It takes a while to reach us.",
+      "body": "Light particles travel at {speed_of_light} per second. If that light was made far away from Earth, it takes a while to reach us.",
       "credit": ""
     },
     {
@@ -65,7 +65,15 @@
   ],
   "reveal": [
     {
-      "text": "Remember, light takes a while to reach us. The faintest galaxies in this deep field photo show light from billions of years ago. Now we're going to travel back in time. ",
+      "text": "Remember, light takes a while to reach us.",
+      "credit": ""
+    },
+    {
+      "text": "The faintest galaxies in this deep field photo show light from billions of years ago.",
+      "credit": ""
+    },
+    {
+      "text": "Now we're going to travel back in time.",
       "credit": ""
     }
   ],
@@ -78,7 +86,7 @@
     },
     {
       "band_ly": "10000 100000",
-      "steps": 3,
+      "steps": 1,
       "head": "The ice age",
       "body": "Mammoths roamed our Earth, and people painted cave walls."
     },
@@ -122,7 +130,7 @@
       "band_ly": "8500000000 9900000000",
       "steps": 2,
       "head": "The young universe",
-      "body": "Our universe is 13.8 billion years old. Here, you are already looking back nearly two-thirds of all time."
+      "body": "Our universe is 13.8 billion years old. Here, you are already looking back into nearly two-thirds of all time."
     },
     {
       "band_ly": "9900000000 max",

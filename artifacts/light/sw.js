@@ -1,4 +1,4 @@
-const CACHE = "light-v5";
+const CACHE = "light-v6";
 const NETWORK_FIRST = [
   /\/$/,
   /\/index\.html$/,
