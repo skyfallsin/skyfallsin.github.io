@@ -1,0 +1,114 @@
+# Roman Sky Explorer — on-screen copy
+#
+# The zoom is a dolly: the camera moves forward through the field, deeper in
+# distance and therefore further back in time. The clock reads the age of the
+# light at the current depth. As you keep going, the line of text below the
+# clock swaps to whatever is true at that depth.
+#
+# FORMAT
+#   Each beat is one block.
+#   - band_ly:  depth range this line covers, in light years from the viewer
+#               (lo hi). Use "0" for the start and "max" for the far wall.
+#   - steps:    how many presses it takes to cross this band (default 1).
+#               Dense stretches get more so there is time to look around.
+#   - head:     the short line (the headline at this depth)
+#   - body:     the fact line under it
+#   Lines starting with # are comments and are ignored.
+#   Edit the text freely. Keep every number true to the data; if you change a
+#   number, change it in the pipeline too or it will contradict the clock.
+#
+# DATA SOURCES (what the numbers come from)
+#   - The image: NASA Roman Space Telescope, Abell 3128 deep field.
+#   - Star distances: Gaia parallax (direct geometric distance).
+#   - Galaxy distances: Euclid DR1 photometric redshifts, same patch of sky.
+#   - 11,995 of 270,357 objects have a measured distance; the rest are placed
+#     to match the real measured distribution.
+
+[beat]
+band_ly = 0 900
+steps = 10
+head = Look for the spikes
+body = The spiky stars are in our Milky Way. The smudges behind them are galaxies.
+
+[beat]
+band_ly = 900 10000
+steps = 10
+head = Foreground stars
+body = Still inside our Milky Way. The last ice age was ending, and people were first learning to farm.
+
+[beat]
+band_ly = 10000 20000
+steps = 10
+head = Foreground stars
+body = The last ice age. Mammoths roamed, and people painted cave walls.
+
+[beat]
+band_ly = 20000 100000
+steps = 10
+head = Leaving our galaxy
+body = The outer edge of our Milky Way. Neanderthals were still alive when this light left.
+
+[beat]
+band_ly = 100000 2000000
+head = The empty gap
+body = Outside our Milky Way, in the open space between galaxies. Early humans walked our Earth when this light left.
+
+[beat]
+band_ly = 2000000 7700000
+head = The empty gap
+body = Still open space, with almost nothing here.
+
+[beat]
+band_ly = 7700000 16000000
+head = The empty gap
+body = Emptiness between our galaxy and the nearest galaxies in this patch of sky.
+
+[beat]
+band_ly = 16000000 66000000
+steps = 2
+head = Galaxies ahead
+body = The gap is ending. Hundreds of thousands of galaxies are coming into view.
+
+[beat]
+band_ly = 66000000 140000000
+head = Galaxies ahead
+body = Dinosaurs walked our Earth. The asteroid hit 66 million years ago.
+
+[beat]
+band_ly = 140000000 1200000000
+steps = 10
+head = Abell 3128
+body = A cluster of a few hundred galaxies, 800 million years back. Life on our Earth was just microbes and algae.
+
+[beat]
+band_ly = 1200000000 4600000000
+steps = 3
+head = The deep field
+body = Most of the galaxies in this image are still ahead.
+
+[beat]
+band_ly = 4600000000 8500000000
+steps = 5
+head = Older than our Sun
+body = Before our Sun and Earth even existed, 4.6 billion years ago.
+
+[beat]
+band_ly = 8500000000 9900000000
+steps = 2
+head = The young universe
+body = Galaxies ahead are seen as they were when our universe was 2 billion years old.
+
+[beat]
+band_ly = 9900000000 max
+head = Almost the beginning
+body = You are looking nearly all the way back to the Big Bang. Every faint speck ahead is an entire galaxy, from the dawn of our universe. Wild, right?
+
+# CLOSING
+# Optional closing screen(s) shown at the end before "Back to the future"
+# appears. Add more [outro] blocks if you want multiple presses. Leaving both
+# lines blank skips it.
+[outro]
+head = 
+body = 
+
+

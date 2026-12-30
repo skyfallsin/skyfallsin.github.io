@@ -1,0 +1,19 @@
+# The opening, one press per line.
+#   Title | main caption | image credit or qualification   a stop in the scene
+#   A line with no bars                                     a statement on black
+#   ---                                                     the field is revealed here
+#   Line | qualification                                    shown over the revealed field
+Home|by Pradeep Elankumaran|
+Earth|We see Earth as it was seconds ago when we look at it via satellite imaging.|
+Our Sun|We see it as it was eight minutes ago.|
+Proxima Centauri|Our next closest star. We see it as it was just over four years ago.|
+Our Milky Way|Billions of stars in our galaxy.|
+26,000 years|Light from the center of our Milky Way takes that long to reach us.|
+Billions of galaxies|That tiny spiral is our Milky Way, we’re not the only galaxy.|
+What's beyond this?||
+We have a new telescope in space called Roman.
+We pointed it at a small part of the sky, and started capturing light over long periods of time.
+Our Milky Way is one among billions of galaxies.
+This is the “deep field.”
+---
+Light takes a while to reach us. The deepest galaxies in this image show light from billions of years ago.
