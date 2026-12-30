@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>My DNA ancestry breakdown</title>
+<style>
+:root { color-scheme: light dark; --muted: #626262; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+  font: 0.875rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+header, main, footer { max-width: 104ch; margin-inline: auto; padding-inline: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 1.125rem; margin: 0 0 4px; }
+p { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+a { color: inherit; text-underline-offset: 3px; }
+section { margin-block: 24px 28px; }
+h2 { font-size: 0.875rem; margin: 0 0 8px; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
+th, td { text-align: left; padding: 2px 12px 2px 0; vertical-align: top; font: inherit; }
+thead th { color: var(--muted); font-weight: normal; }
+tbody th { font-weight: normal; white-space: nowrap; }
+.num { text-align: right; white-space: nowrap; }
+.bar { white-space: nowrap; color: var(--muted); letter-spacing: -0.05em; }
+.term {
+  position: relative;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+  anchor-name: var(--a);
+}
+.term:hover::after, .term:focus::after, .term:active::after {
+  content: attr(data-def);
+  position: absolute;
+  left: 0;
+  top: 1.5em;
+  z-index: 5;
+  width: min(46ch, calc(100vw - 32px));
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: 6px 10px;
+  border: 1px solid light-dark(#c2ae6a, #6e6338);
+  border-left: 3px solid light-dark(#b8860b, #d4a72c);
+  border-radius: 2px;
+  background: light-dark(#fdf6e3, #2a2820);
+  color: light-dark(#2a2412, #f2ecd8);
+  font: 0.8125rem/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  white-space: normal;
+  text-align: left;
+  text-decoration: none;
+  text-underline-offset: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+@position-try --flip-left { left: auto; right: anchor(right); }
+@position-try --flip-up { top: auto; bottom: anchor(top); }
+@position-try --flip-left-up { left: auto; right: anchor(right); top: auto; bottom: anchor(top); }
+@position-try --pin { left: 8px; right: 8px; width: auto; top: anchor(bottom); }
+@supports (position-anchor: --a) {
+  .term:hover::after, .term:focus::after, .term:active::after {
+    position: fixed;
+    position-anchor: var(--a);
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    position-try-fallbacks: --flip-left, --pin, --flip-up, --flip-left-up;
+  }
+}
+dl.glossary { margin: 0; }
+.entry { display: grid; grid-template-columns: 18ch 1fr; gap: 0 12px; margin-bottom: 6px; }
+.entry dt { color: CanvasText; }
+.entry dd { margin: 0; color: var(--muted); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
+@media (max-width: 700px) {
+  .bar { display: none; }
+  .entry { grid-template-columns: 1fr; }
+  header, main, footer { padding-inline: 16px; }
+  header { padding-top: 24px; }
+}
+@media (max-width: 700px), (hover: none) {
+  .term:hover::after, .term:focus::after, .term:active::after {
+    width: min(44ch, calc(100vw - 32px));
+  }
+}
+@media (prefers-color-scheme: dark) { :root { --muted: #b3b3b3; } }
+@media print {
+  :root { color-scheme: light; }
+  body { font-size: 9pt; }
+  header, main, footer { max-width: none; padding: 0; }
+  .bar { display: none; }
+  .term::after { display: none; }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>My DNA ancestry breakdown</h1>
+<p class="muted">From Pradeep’s <span class="term" tabindex="0" style="--a:--t25" data-def="The older 23andMe genotyping array, roughly one million SNP positions.">23andMe v3</span> <span class="term" tabindex="0" style="--a:--t26" data-def="The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.">raw file</span>, worked out on this Mac. No data left this machine.</p>
+</header>
+<main>
+<section>
+<h2>What this is</h2>
+<p>A DNA test reads about a million single positions in your genome, called SNPs. Different populations around the world differ in how common one or the other letter is at those positions. A <span class="term" tabindex="0" style="--a:--t27" data-def="An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.">calculator</span> takes the known frequencies for a set of reference populations and works out what mix of them best explains your own genotypes. The result is a set of percentages, one per <span class="term" tabindex="0" style="--a:--t28" data-def="One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.">component</span>: how much of your ancestry looks like each reference group.</p>
+<p>The <span class="term" tabindex="0" style="--a:--t29" data-def="An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.">calculator</span> used here is <span class="term" tabindex="0" style="--a:--t30" data-def="An admixture calculator with 16 components and a panel aimed at South Asian ancestry.">HarappaWorld</span>, which has 16 components built with South Asian ancestry in mind. The numbers below are its answer for this file. Underneath is a plainer reading of what the answer means, and how far it can be trusted.</p>
+<p class="muted">Nothing was uploaded. The <span class="term" tabindex="0" style="--a:--t31" data-def="An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.">calculator</span> and its reference panels were downloaded, then run locally against the <span class="term" tabindex="0" style="--a:--t32" data-def="The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.">raw file</span>.</p>
+</section>
+<section>
+<h2>Components</h2>
+<table>
+<caption>16-<span class="term" tabindex="0" style="--a:--t33" data-def="One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.">component</span> <span class="term" tabindex="0" style="--a:--t34" data-def="A fit that picks the proportions making the observed genotypes most probable under the panel.">maximum-likelihood</span> fit, sorted by share. Hover any underlined term for its definition.</caption>
+<thead><tr><th scope="col">Component</th><th scope="col" class="num">Share</th><th scope="col">Group</th><th scope="col">Bar (2% per cell)</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t1" data-def="HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.">South-Indian</span></th><td class="num">63.00%</td><td><span class="term" tabindex="0" style="--a:--t2" data-def="Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.">ASI</span> side</td><td class="bar" aria-hidden="true">████████████████████████████████··················</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t3" data-def="HarappaWorld component peaking in Baloch groups of Balochistan and the Indus region; tracks the ANI side.">Baloch</span></th><td class="num">29.65%</td><td><span class="term" tabindex="0" style="--a:--t4" data-def="Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.">ANI</span> side</td><td class="bar" aria-hidden="true">███████████████···································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t5" data-def="HarappaWorld component associated with the Caucasus.">Caucasian</span></th><td class="num">1.73%</td><td><span class="term" tabindex="0" style="--a:--t6" data-def="Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.">ANI</span> side</td><td class="bar" aria-hidden="true">█·················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t7" data-def="HarappaWorld component associated with Siberia and northern Asia.">Siberian</span></th><td class="num">1.48%</td><td>east</td><td class="bar" aria-hidden="true">█·················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t8" data-def="HarappaWorld component associated with Southeast Asia.">Southeast-Asian</span></th><td class="num">1.20%</td><td>east</td><td class="bar" aria-hidden="true">█·················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t9" data-def="HarappaWorld component peaking in Papuan and Melanesian groups, the far eastern edge of the Old World.">Papuan</span></th><td class="num">1.00%</td><td>east</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t10" data-def="HarappaWorld component associated with Arabia and the Levant.">Southwest-Asian</span></th><td class="num">0.89%</td><td><span class="term" tabindex="0" style="--a:--t11" data-def="Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.">ANI</span> side</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t12" data-def="HarappaWorld component associated with Northeast Asia.">Northeast-Asian</span></th><td class="num">0.56%</td><td>east</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t13" data-def="HarappaWorld component tied to the ancient population that crossed into the Americas and to Chukotko-Kamchatkan groups.">Beringian</span></th><td class="num">0.45%</td><td>east</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t14" data-def="HarappaWorld component associated with East Africa.">East-African</span></th><td class="num">0.05%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t15" data-def="HarappaWorld component associated with the Khoe-San peoples of southern Africa.">San</span></th><td class="num">0.00%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t16" data-def="HarappaWorld component associated with West Africa.">West-African</span></th><td class="num">0.00%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t17" data-def="HarappaWorld component associated with central African rainforest hunter-gatherers.">Pygmy</span></th><td class="num">0.00%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t18" data-def="HarappaWorld component associated with the Mediterranean basin.">Mediterranean</span></th><td class="num">0.00%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t19" data-def="HarappaWorld component associated with Indigenous peoples of the Americas.">Native-American</span></th><td class="num">0.00%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t20" data-def="HarappaWorld component associated with northeastern Europe.">Northeast-European</span></th><td class="num">0.00%</td><td>other</td><td class="bar" aria-hidden="true">··················································</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Reading</h2>
+<p>The <span class="term" tabindex="0" style="--a:--t35" data-def="HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.">South-Indian</span> <span class="term" tabindex="0" style="--a:--t36" data-def="One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.">component</span> tracks the Ancestral South Indian side of the <span class="term" tabindex="0" style="--a:--t37" data-def="A gradient of ancestry proportions across South Asian groups, from mostly ASI to mostly ANI, produced by centuries of mixture.">ANI-ASI cline</span>; <span class="term" tabindex="0" style="--a:--t38" data-def="HarappaWorld component peaking in Baloch groups of Balochistan and the Indus region; tracks the ANI side.">Baloch</span>, <span class="term" tabindex="0" style="--a:--t39" data-def="HarappaWorld component associated with the Caucasus.">Caucasian</span> and <span class="term" tabindex="0" style="--a:--t40" data-def="HarappaWorld component associated with Arabia and the Levant.">Southwest-Asian</span> track the Ancestral North Indian side. That is roughly 63% <span class="term" tabindex="0" style="--a:--t41" data-def="On the Ancestral South Indian side of the ANI-ASI cline.">ASI-related</span> against 32% <span class="term" tabindex="0" style="--a:--t42" data-def="On the Ancestral North Indian side of the ANI-ASI cline.">ANI-related</span>.</p>
+<p>A high <span class="term" tabindex="0" style="--a:--t43" data-def="HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.">South-Indian</span>, low <span class="term" tabindex="0" style="--a:--t44" data-def="HarappaWorld component peaking in Baloch groups of Balochistan and the Indus region; tracks the ANI side.">Baloch</span>, almost no <span class="term" tabindex="0" style="--a:--t45" data-def="HarappaWorld component associated with northeastern Europe.">Northeast-European</span> profile. Tamil Brahmin profiles usually sit nearer 52% <span class="term" tabindex="0" style="--a:--t46" data-def="HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.">South-Indian</span> with <span class="term" tabindex="0" style="--a:--t47" data-def="HarappaWorld component peaking in Baloch groups of Balochistan and the Indus region; tracks the ANI side.">Baloch</span> around 31% and visible <span class="term" tabindex="0" style="--a:--t48" data-def="HarappaWorld component associated with northeastern Europe.">Northeast-European</span>.</p>
+<p>The <span class="term" tabindex="0" style="--a:--t49" data-def="A calculator using ancient-population components, separating Iran Neolithic, Anatolian Neolithic and steppe ancestry.">puntDNAL</span> <span class="term" tabindex="0" style="--a:--t50" data-def="Eastern Hunter-Gatherer and steppe herder ancestry, the components tied to the Bronze Age steppe migrations into South Asia.">EHG-Steppe</span> share is about 5%, the autosomal echo of the paternal <span class="term" tabindex="0" style="--a:--t51" data-def="The paternal Y-chromosome haplogroup confirmed from the raw data (R-M198, also M512, M17, M514).">R1a1a</span> line. The maternal <span class="term" tabindex="0" style="--a:--t52" data-def="The maternal mitochondrial haplogroup: a deeply South Asian branch of M5.">M5a2a</span> line is the deep southern end of the same picture.</p>
+<p class="muted">The <span class="term" tabindex="0" style="--a:--t53" data-def="Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.">ANI</span>-<span class="term" tabindex="0" style="--a:--t54" data-def="Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.">ASI</span> split is a reading of <span class="term" tabindex="0" style="--a:--t55" data-def="One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.">component</span> totals, not a published <span class="term" tabindex="0" style="--a:--t56" data-def="A formal test of shared drift between populations, as in the f3 and f4 statistics of Reich-style studies.">f-statistic</span>. Components are correlated and the percentages sum to 100%.</p>
+</section>
+<section>
+<h2>Coverage</h2>
+<table>
+<caption>Raw file SNPs matched to each <span class="term" tabindex="0" style="--a:--t57" data-def="An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.">calculator</span>’s <span class="term" tabindex="0" style="--a:--t58" data-def="The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.">reference panel</span>.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col" class="num">Matched</th><th scope="col" class="num">Panel</th><th scope="col" class="num">Coverage</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t21" data-def="An admixture calculator with 16 components and a panel aimed at South Asian ancestry.">HarappaWorld</span></th><td class="num">188,097</td><td class="num">188,173</td><td class="num">100.0%</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t22" data-def="A 13-component admixture calculator, broader in scope than HarappaWorld.">globe13</span></th><td class="num">166,190</td><td class="num">166,255</td><td class="num">100.0%</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t23" data-def="A 12-component admixture calculator.">K12b</span></th><td class="num">166,691</td><td class="num">166,770</td><td class="num">100.0%</td></tr>
+<tr><th scope="row"><span class="term" tabindex="0" style="--a:--t24" data-def="A calculator using ancient-population components, separating Iran Neolithic, Anatolian Neolithic and steppe ancestry.">puntDNAL</span></th><td class="num">38,450</td><td class="num">38,496</td><td class="num">99.9%</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Method and limits</h2>
+<p>Maximum-likelihood proportions from stevenliuyi/admix (<span class="term" tabindex="0" style="--a:--t59" data-def="The free software licence the admix program is released under.">GPL-3.0</span>) against fixed published allele-frequency reference panels. Not a formal <span class="term" tabindex="0" style="--a:--t60" data-def="The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.">ADMIXTURE</span> run: no joint estimation across samples, no <span class="term" tabindex="0" style="--a:--t61" data-def="Holding out part of the data to test overfitting; ADMIXTURE uses it to pick the number of components.">cross-validation</span>, no error bars.</p>
+<p class="muted">Direction and rough size are reliable. Individual percentages carry several points of error, and the small <span class="term" tabindex="0" style="--a:--t62" data-def="Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.">East Eurasian</span> components (<span class="term" tabindex="0" style="--a:--t63" data-def="HarappaWorld component associated with Siberia and northern Asia.">Siberian</span>, <span class="term" tabindex="0" style="--a:--t64" data-def="HarappaWorld component associated with Southeast Asia.">Southeast-Asian</span>, <span class="term" tabindex="0" style="--a:--t65" data-def="HarappaWorld component peaking in Papuan and Melanesian groups, the far eastern edge of the Old World.">Papuan</span>, <span class="term" tabindex="0" style="--a:--t66" data-def="HarappaWorld component tied to the ancient population that crossed into the Americas and to Chukotko-Kamchatkan groups.">Beringian</span>) are likely noise.</p>
+<p>A <span class="term" tabindex="0" style="--a:--t67" data-def="A third-party site where people upload raw DNA to compare kits and run more calculators. An upload leaves this machine.">GEDmatch</span> upload would add a kit comparison, but it sends the <span class="term" tabindex="0" style="--a:--t68" data-def="The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.">raw file</span> to a third-party site.</p>
+</section>
+<section>
+<h2>Glossary</h2>
+<dl class="glossary">
+<div class="entry"><dt>ANI</dt><dd>Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</dd></div>
+<div class="entry"><dt>ASI</dt><dd>Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</dd></div>
+<div class="entry"><dt>AASI</dt><dd>Ancient Ancestral South Indian. The older, pre-agricultural lineage that makes up much of the ASI side.</dd></div>
+<div class="entry"><dt>ANI-ASI cline</dt><dd>A gradient of ancestry proportions across South Asian groups, from mostly ASI to mostly ANI, produced by centuries of mixture.</dd></div>
+<div class="entry"><dt>ANI-related</dt><dd>On the Ancestral North Indian side of the ANI-ASI cline.</dd></div>
+<div class="entry"><dt>ASI-related</dt><dd>On the Ancestral South Indian side of the ANI-ASI cline.</dd></div>
+<div class="entry"><dt>admixture</dt><dd>The mixture of two or more previously separated populations.</dd></div>
+<div class="entry"><dt>calculator</dt><dd>An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</dd></div>
+<div class="entry"><dt>component</dt><dd>One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.</dd></div>
+<div class="entry"><dt>maximum-likelihood</dt><dd>A fit that picks the proportions making the observed genotypes most probable under the panel.</dd></div>
+<div class="entry"><dt>SNP</dt><dd>Single nucleotide polymorphism: one position in the genome where people differ by a single DNA letter.</dd></div>
+<div class="entry"><dt>genotype</dt><dd>The two-letter call at one SNP, one letter from each parent.</dd></div>
+<div class="entry"><dt>allele frequency</dt><dd>How common one version of a SNP is in a reference population.</dd></div>
+<div class="entry"><dt>reference panel</dt><dd>The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.</dd></div>
+<div class="entry"><dt>raw file</dt><dd>The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.</dd></div>
+<div class="entry"><dt>23andMe v3</dt><dd>The older 23andMe genotyping array, roughly one million SNP positions.</dd></div>
+<div class="entry"><dt>East Eurasian</dt><dd>Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</dd></div>
+<div class="entry"><dt>ADMIXTURE</dt><dd>The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</dd></div>
+<div class="entry"><dt>cross-validation</dt><dd>Holding out part of the data to test overfitting; ADMIXTURE uses it to pick the number of components.</dd></div>
+<div class="entry"><dt>f-statistic</dt><dd>A formal test of shared drift between populations, as in the f3 and f4 statistics of Reich-style studies.</dd></div>
+<div class="entry"><dt>GPL-3.0</dt><dd>The free software licence the admix program is released under.</dd></div>
+<div class="entry"><dt>GEDmatch</dt><dd>A third-party site where people upload raw DNA to compare kits and run more calculators. An upload leaves this machine.</dd></div>
+<div class="entry"><dt>1000 Genomes</dt><dd>The public reference dataset of human genomes behind most allele-frequency panels.</dd></div>
+<div class="entry"><dt>HarappaWorld</dt><dd>An admixture calculator with 16 components and a panel aimed at South Asian ancestry.</dd></div>
+<div class="entry"><dt>globe13</dt><dd>A 13-component admixture calculator, broader in scope than HarappaWorld.</dd></div>
+<div class="entry"><dt>K12b</dt><dd>A 12-component admixture calculator.</dd></div>
+<div class="entry"><dt>puntDNAL</dt><dd>A calculator using ancient-population components, separating Iran Neolithic, Anatolian Neolithic and steppe ancestry.</dd></div>
+<div class="entry"><dt>EHG-Steppe</dt><dd>Eastern Hunter-Gatherer and steppe herder ancestry, the components tied to the Bronze Age steppe migrations into South Asia.</dd></div>
+<div class="entry"><dt>Iran Neolithic</dt><dd>Ancestry related to early farmers of the Iranian plateau, a major part of the Indus Valley population.</dd></div>
+<div class="entry"><dt>South Eurasian</dt><dd>puntDNAL component covering the South Asian, AASI-related side.</dd></div>
+<div class="entry"><dt>Anatolian Neolithic</dt><dd>Ancestry related to the earliest Anatolian farmers.</dd></div>
+<div class="entry"><dt>Western HG</dt><dd>Western Hunter-Gatherer ancestry, the pre-farming population of western Europe.</dd></div>
+<div class="entry"><dt>South-Indian</dt><dd>HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.</dd></div>
+<div class="entry"><dt>Baloch</dt><dd>HarappaWorld component peaking in Baloch groups of Balochistan and the Indus region; tracks the ANI side.</dd></div>
+<div class="entry"><dt>Caucasian</dt><dd>HarappaWorld component associated with the Caucasus.</dd></div>
+<div class="entry"><dt>Southwest-Asian</dt><dd>HarappaWorld component associated with Arabia and the Levant.</dd></div>
+<div class="entry"><dt>Northeast-European</dt><dd>HarappaWorld component associated with northeastern Europe.</dd></div>
+<div class="entry"><dt>Siberian</dt><dd>HarappaWorld component associated with Siberia and northern Asia.</dd></div>
+<div class="entry"><dt>Southeast-Asian</dt><dd>HarappaWorld component associated with Southeast Asia.</dd></div>
+<div class="entry"><dt>Papuan</dt><dd>HarappaWorld component peaking in Papuan and Melanesian groups, the far eastern edge of the Old World.</dd></div>
+<div class="entry"><dt>Northeast-Asian</dt><dd>HarappaWorld component associated with Northeast Asia.</dd></div>
+<div class="entry"><dt>Beringian</dt><dd>HarappaWorld component tied to the ancient population that crossed into the Americas and to Chukotko-Kamchatkan groups.</dd></div>
+<div class="entry"><dt>East-African</dt><dd>HarappaWorld component associated with East Africa.</dd></div>
+<div class="entry"><dt>San</dt><dd>HarappaWorld component associated with the Khoe-San peoples of southern Africa.</dd></div>
+<div class="entry"><dt>West-African</dt><dd>HarappaWorld component associated with West Africa.</dd></div>
+<div class="entry"><dt>Pygmy</dt><dd>HarappaWorld component associated with central African rainforest hunter-gatherers.</dd></div>
+<div class="entry"><dt>Mediterranean</dt><dd>HarappaWorld component associated with the Mediterranean basin.</dd></div>
+<div class="entry"><dt>Native-American</dt><dd>HarappaWorld component associated with Indigenous peoples of the Americas.</dd></div>
+<div class="entry"><dt>haplogroup</dt><dd>A branch of the Y-chromosome or mitochondrial tree traced back to one common ancestor.</dd></div>
+<div class="entry"><dt>R1a1a</dt><dd>The paternal Y-chromosome haplogroup confirmed from the raw data (R-M198, also M512, M17, M514).</dd></div>
+<div class="entry"><dt>M5a2a</dt><dd>The maternal mitochondrial haplogroup: a deeply South Asian branch of M5.</dd></div>
+</dl>
+</section>
+</main>
+<footer>Private family archive. Computed offline 2026-12-30.</footer>
+</body>
+</html>
