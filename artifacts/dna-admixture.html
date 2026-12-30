@@ -601,67 +601,6 @@ footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
 <h2>Method and limits</h2>
 <p>A quick <button type="button" class="term" popovertarget="t68" style="anchor-name:--a68">maximum-likelihood</button><span popover id="t68" class="def" style="position-anchor:--a68">A fit that picks the proportions making the observed genotypes most probable under the panel.</span> fit, not a peer-reviewed <button type="button" class="term" popovertarget="t69" style="anchor-name:--a69">ADMIXTURE</button><span popover id="t69" class="def" style="position-anchor:--a69">The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</span> study. The big shares are solid; anything near 1% is noise.</p>
 </section>
-<section>
-<details class="glossary">
-<summary><h2>Glossary</h2></summary>
-<dl>
-<div class="entry"><dt>ANI</dt><dd>Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</dd></div>
-<div class="entry"><dt>ASI</dt><dd>Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</dd></div>
-<div class="entry"><dt>AASI</dt><dd>Ancient Ancestral South Indian. The older, pre-agricultural lineage that makes up much of the ASI side.</dd></div>
-<div class="entry"><dt>ANI-ASI cline</dt><dd>A gradient of ancestry proportions across South Asian groups, from mostly ASI to mostly ANI, produced by centuries of mixture.</dd></div>
-<div class="entry"><dt>ANI-related</dt><dd>On the Ancestral North Indian side of the ANI-ASI cline.</dd></div>
-<div class="entry"><dt>ASI-related</dt><dd>On the Ancestral South Indian side of the ANI-ASI cline.</dd></div>
-<div class="entry"><dt>admixture</dt><dd>The mixture of two or more previously separated populations.</dd></div>
-<div class="entry"><dt>calculator</dt><dd>An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</dd></div>
-<div class="entry"><dt>component</dt><dd>One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.</dd></div>
-<div class="entry"><dt>maximum-likelihood</dt><dd>A fit that picks the proportions making the observed genotypes most probable under the panel.</dd></div>
-<div class="entry"><dt>SNP</dt><dd>Single nucleotide polymorphism: one position in the genome where people differ by a single DNA letter.</dd></div>
-<div class="entry"><dt>genotype</dt><dd>The two-letter call at one SNP, one letter from each parent.</dd></div>
-<div class="entry"><dt>allele frequency</dt><dd>How common one version of a SNP is in a reference population.</dd></div>
-<div class="entry"><dt>reference panel</dt><dd>The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.</dd></div>
-<div class="entry"><dt>raw file</dt><dd>The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.</dd></div>
-<div class="entry"><dt>23andMe v3</dt><dd>The older 23andMe genotyping array, roughly one million SNP positions.</dd></div>
-<div class="entry"><dt>East Eurasian</dt><dd>Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</dd></div>
-<div class="entry"><dt>ADMIXTURE</dt><dd>The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</dd></div>
-<div class="entry"><dt>cross-validation</dt><dd>Holding out part of the data to test overfitting; ADMIXTURE uses it to pick the number of components.</dd></div>
-<div class="entry"><dt>f-statistic</dt><dd>A formal test of shared drift between populations, as in the f3 and f4 statistics of Reich-style studies.</dd></div>
-<div class="entry"><dt>GPL-3.0</dt><dd>The free software licence the admix program is released under.</dd></div>
-<div class="entry"><dt>GEDmatch</dt><dd>A third-party site where people upload raw DNA to compare kits and run more calculators. An upload leaves this machine.</dd></div>
-<div class="entry"><dt>1000 Genomes</dt><dd>The public reference dataset of human genomes behind most allele-frequency panels.</dd></div>
-<div class="entry"><dt>HarappaWorld</dt><dd>An admixture calculator with 16 components and a panel aimed at South Asian ancestry.</dd></div>
-<div class="entry"><dt>globe13</dt><dd>A 13-component admixture calculator, broader in scope than HarappaWorld.</dd></div>
-<div class="entry"><dt>K12b</dt><dd>A 12-component admixture calculator.</dd></div>
-<div class="entry"><dt>puntDNAL</dt><dd>A calculator using ancient-population components, separating Iran Neolithic, Anatolian Neolithic and steppe ancestry.</dd></div>
-<div class="entry"><dt>EHG-Steppe</dt><dd>Eastern Hunter-Gatherer and steppe herder ancestry, the components tied to the Bronze Age steppe migrations into South Asia.</dd></div>
-<div class="entry"><dt>steppe</dt><dd>The grasslands running across Central Asia and north of the Black and Caspian seas; home of the Bronze Age herders whose descendants spread into South Asia.</dd></div>
-<div class="entry"><dt>Iran Neolithic</dt><dd>Ancestry related to early farmers of the Iranian plateau, a major part of the Indus Valley population.</dd></div>
-<div class="entry"><dt>South Eurasian</dt><dd>puntDNAL component covering the South Asian, AASI-related side.</dd></div>
-<div class="entry"><dt>Anatolian Neolithic</dt><dd>Ancestry related to the earliest Anatolian farmers.</dd></div>
-<div class="entry"><dt>Western HG</dt><dd>Western Hunter-Gatherer ancestry, the pre-farming population of western Europe.</dd></div>
-<div class="entry"><dt>South-Indian</dt><dd>HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.</dd></div>
-<div class="entry"><dt>Baloch</dt><dd>HarappaWorld component peaking in Baloch groups of Balochistan and the Indus region; tracks the ANI side.</dd></div>
-<div class="entry"><dt>Caucasian</dt><dd>HarappaWorld component associated with the Caucasus.</dd></div>
-<div class="entry"><dt>Southwest-Asian</dt><dd>HarappaWorld component associated with Arabia and the Levant.</dd></div>
-<div class="entry"><dt>Northeast-European</dt><dd>HarappaWorld component associated with northeastern Europe.</dd></div>
-<div class="entry"><dt>Siberian</dt><dd>HarappaWorld component associated with Siberia and northern Asia.</dd></div>
-<div class="entry"><dt>Southeast-Asian</dt><dd>HarappaWorld component associated with Southeast Asia.</dd></div>
-<div class="entry"><dt>Papuan</dt><dd>HarappaWorld component peaking in Papuan and Melanesian groups, the far eastern edge of the Old World.</dd></div>
-<div class="entry"><dt>Northeast-Asian</dt><dd>HarappaWorld component associated with Northeast Asia.</dd></div>
-<div class="entry"><dt>Beringian</dt><dd>HarappaWorld component tied to the ancient population that crossed into the Americas and to Chukotko-Kamchatkan groups.</dd></div>
-<div class="entry"><dt>East-African</dt><dd>HarappaWorld component associated with East Africa.</dd></div>
-<div class="entry"><dt>San</dt><dd>HarappaWorld component associated with the Khoe-San peoples of southern Africa.</dd></div>
-<div class="entry"><dt>West-African</dt><dd>HarappaWorld component associated with West Africa.</dd></div>
-<div class="entry"><dt>Pygmy</dt><dd>HarappaWorld component associated with central African rainforest hunter-gatherers.</dd></div>
-<div class="entry"><dt>Mediterranean</dt><dd>HarappaWorld component associated with the Mediterranean basin.</dd></div>
-<div class="entry"><dt>Native-American</dt><dd>HarappaWorld component associated with Indigenous peoples of the Americas.</dd></div>
-<div class="entry"><dt>haplogroup</dt><dd>A branch of the Y-chromosome or mitochondrial tree traced back to one common ancestor.</dd></div>
-<div class="entry"><dt>R1a1a</dt><dd>The paternal Y-chromosome haplogroup confirmed from the raw data (R-M198, also M512, M17, M514).</dd></div>
-<div class="entry"><dt>M5a2a</dt><dd>The maternal mitochondrial haplogroup: a deeply South Asian branch of M5.</dd></div>
-<div class="entry"><dt>autosomal echo</dt><dd>A sex-linked lineage (here the paternal R1a1a Y-chromosome) showing up faintly in the autosomal ancestry mix.</dd></div>
-<div class="entry"><dt>southern line</dt><dd>The maternal mitochondrial line, M5a2a — a deeply South Asian branch.</dd></div>
-</dl>
-</details>
-</section>
 </main>
 </body>
 </html>
