@@ -53,11 +53,15 @@
   <body>
     <canvas id="unity-canvas" tabindex="0"></canvas>
     <div id="loading">
-      <div>Loading Home</div>
+      <div>Home</div>
       <div id="bar-wrap"><div id="bar"></div></div>
     </div>
     <script src="Build/WebGL.loader.js"></script>
     <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
       const canvas = document.querySelector("#unity-canvas");
       const loading = document.querySelector("#loading");
       const bar = document.querySelector("#bar");
