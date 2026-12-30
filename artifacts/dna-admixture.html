@@ -89,6 +89,29 @@ details.glossary > summary::before {
 }
 details.glossary[open] > summary::before { transform: rotate(90deg); }
 details.glossary > dl { margin: 8px 0 0; }
+details.calc {
+  border-top: 1px solid light-dark(#e2ddcf, #343026);
+  padding: 6px 0;
+}
+details.calc > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+details.calc > summary::-webkit-details-marker { display: none; }
+details.calc > summary::before {
+  content: "\203A";
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+details.calc[open] > summary::before { transform: rotate(90deg); }
+details.calc .cname { font-weight: bold; min-width: 16ch; }
+details.calc .ctop { color: var(--muted); }
+details.calc table { margin: 6px 0 0 2ch; width: auto; }
+details.calc td, details.calc th { padding: 1px 12px 1px 0; }
+details.calc .note { margin: 4px 0 0 2ch; font-size: 0.8125rem; }
 .entry { display: grid; grid-template-columns: 18ch 1fr; gap: 0 12px; margin-bottom: 6px; }
 .entry dt { color: CanvasText; }
 .entry dd { margin: 0; color: var(--muted); }
@@ -158,9 +181,395 @@ footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
 <p>The 5% <button type="button" class="term" popovertarget="t44" style="anchor-name:--a44">puntDNAL</button><span popover id="t44" class="def" style="position-anchor:--a44">A calculator using ancient-population components, separating Iran Neolithic, Anatolian Neolithic and steppe ancestry.</span> <button type="button" class="term" popovertarget="t45" style="anchor-name:--a45">EHG-Steppe</button><span popover id="t45" class="def" style="position-anchor:--a45">Eastern Hunter-Gatherer and steppe herder ancestry, the components tied to the Bronze Age steppe migrations into South Asia.</span> is the autosomal echo of the paternal <button type="button" class="term" popovertarget="t46" style="anchor-name:--a46">R1a1a</button><span popover id="t46" class="def" style="position-anchor:--a46">The paternal Y-chromosome haplogroup confirmed from the raw data (R-M198, also M512, M17, M514).</span> line. The maternal <button type="button" class="term" popovertarget="t47" style="anchor-name:--a47">M5a2a</button><span popover id="t47" class="def" style="position-anchor:--a47">The maternal mitochondrial haplogroup: a deeply South Asian branch of M5.</span> line is the deep southern end.</p>
 </section>
 <section>
+<h2>Every calculator</h2>
+<p class="muted">The same <button type="button" class="term" popovertarget="t48" style="anchor-name:--a48">raw file</button><span popover id="t48" class="def" style="position-anchor:--a48">The 23andMe genotype export: about 963,000 SNPs as rsID, chromosome, position and genotype.</span> through all 27 calculators in the stack. They disagree on labels and resolution but agree on the shape: a large <button type="button" class="term" popovertarget="t49" style="anchor-name:--a49">South-Indian</button><span popover id="t49" class="def" style="position-anchor:--a49">HarappaWorld’s South Indian component; the part of the panel that tracks ASI-related ancestry.</span>/<button type="button" class="term" popovertarget="t50" style="anchor-name:--a50">ASI</button><span popover id="t50" class="def" style="position-anchor:--a50">Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</span> base with a West-Eurasian/<button type="button" class="term" popovertarget="t51" style="anchor-name:--a51">ANI</button><span popover id="t51" class="def" style="position-anchor:--a51">Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</span> minority and only trace <button type="button" class="term" popovertarget="t52" style="anchor-name:--a52">East Eurasian</button><span popover id="t52" class="def" style="position-anchor:--a52">Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</span>. Tap a <button type="button" class="term" popovertarget="t53" style="anchor-name:--a53">calculator</button><span popover id="t53" class="def" style="position-anchor:--a53">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span> to open it.</p>
+<details class="calc">
+<summary><span class="cname">K7b</span><span class="ctop">South Asian 69.7%</span></summary>
+<p class="muted note">Seven broad continental components.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">69.69%</td><td class="bar" aria-hidden="true">█████████████████········</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">25.33%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.02%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">1.87%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Southern</th><td class="num">1.09%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">166,691 of 166,770 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K12b</span><span class="ctop">South Asian 63.8%</span></summary>
+<p class="muted note">Twelve components, widely used for South Asia.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">63.75%</td><td class="bar" aria-hidden="true">████████████████·········</td></tr>
+<tr><th scope="row">Gedrosia</th><td class="num">30.28%</td><td class="bar" aria-hidden="true">████████·················</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">1.53%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Southwest Asian</th><td class="num">1.39%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">1.08%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Southeast Asian</th><td class="num">0.95%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Caucasus</th><td class="num">0.69%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East African</th><td class="num">0.11%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Sub Saharan</th><td class="num">0.06%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Northwest African</th><td class="num">0.05%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Atlantic Med</th><td class="num">0.05%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">North European</th><td class="num">0.05%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">166,691 of 166,770 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">globe13</span><span class="ctop">South Asian 67.8%</span></summary>
+<p class="muted note">Thirteen worldwide components.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">67.84%</td><td class="bar" aria-hidden="true">█████████████████········</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">24.98%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.76%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">1.24%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Australasian</th><td class="num">1.24%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Southwest Asian</th><td class="num">0.84%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">North European</th><td class="num">0.51%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Artic</th><td class="num">0.40%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East African</th><td class="num">0.19%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">166,190 of 166,255 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">globe10</span><span class="ctop">South Asian 68.4%</span></summary>
+<p class="muted note">Ten worldwide components.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">68.40%</td><td class="bar" aria-hidden="true">█████████████████········</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">24.71%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.48%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">2.01%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Australasian</th><td class="num">1.40%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Southern</th><td class="num">0.98%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Ameriandian</th><td class="num">0.03%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">166,190 of 166,255 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">world9</span><span class="ctop">South Asian 68.9%</span></summary>
+<p class="muted note">Nine worldwide components.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">68.94%</td><td class="bar" aria-hidden="true">█████████████████········</td></tr>
+<tr><th scope="row">Caucasus Gedrosia</th><td class="num">24.95%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.10%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">1.40%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Southern</th><td class="num">1.38%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Australasian</th><td class="num">1.22%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">170,739 of 170,822 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">Eurasia7</span><span class="ctop">South Asian 72.7%</span></summary>
+<p class="muted note">Seven Eurasia-focused components.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">72.66%</td><td class="bar" aria-hidden="true">██████████████████·······</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">16.37%</td><td class="bar" aria-hidden="true">████·····················</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">7.62%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.02%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Southern</th><td class="num">1.14%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Sub Saharan</th><td class="num">0.20%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">164,927 of 164,990 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">Africa9</span><span class="ctop">Europe 44.1%</span></summary>
+<p class="muted note">Africa-focused panel; poor fit for South Asian ancestry.</p>
+<table><tbody>
+<tr><th scope="row">Europe</th><td class="num">44.11%</td><td class="bar" aria-hidden="true">███████████··············</td></tr>
+<tr><th scope="row">Southwest Asia</th><td class="num">39.02%</td><td class="bar" aria-hidden="true">██████████···············</td></tr>
+<tr><th scope="row">East Africa</th><td class="num">7.52%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">West Africa</th><td class="num">6.43%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">San</th><td class="num">1.50%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">South Africa</th><td class="num">1.41%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">27,164 of 27,187 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">weac2</span><span class="ctop">South Asian 76.0%</span></summary>
+<p class="muted note">West-Eurasian/African/East-Asian split.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">76.04%</td><td class="bar" aria-hidden="true">███████████████████······</td></tr>
+<tr><th scope="row">Near East</th><td class="num">11.52%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Southeast Asian</th><td class="num">10.34%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Northeast Asian</th><td class="num">1.24%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Atlantic Baltic</th><td class="num">0.79%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Sub Saharan</th><td class="num">0.07%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">169,049 of 169,131 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">E11</span><span class="ctop">India 65.1%</span></summary>
+<p class="muted note">Eleven components built around Asian populations.</p>
+<table><tbody>
+<tr><th scope="row">India</th><td class="num">65.13%</td><td class="bar" aria-hidden="true">████████████████·········</td></tr>
+<tr><th scope="row">Malay</th><td class="num">18.11%</td><td class="bar" aria-hidden="true">█████····················</td></tr>
+<tr><th scope="row">North Chinese Oroqen</th><td class="num">4.90%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">European</th><td class="num">4.17%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">African</th><td class="num">3.40%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Japanese</th><td class="num">2.28%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Yakut</th><td class="num">1.67%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">American</th><td class="num">0.34%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">170,061 of 170,288 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K36</span><span class="ctop">South Asian 78.1%</span></summary>
+<p class="muted note">Thirty-six fine-grained regional components.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">78.13%</td><td class="bar" aria-hidden="true">████████████████████·····</td></tr>
+<tr><th scope="row">South Central Asian</th><td class="num">15.74%</td><td class="bar" aria-hidden="true">████·····················</td></tr>
+<tr><th scope="row">Malayan</th><td class="num">3.04%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Oceanian</th><td class="num">0.98%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">West African</th><td class="num">0.78%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">0.75%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Omotic</th><td class="num">0.26%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East Central Asian</th><td class="num">0.19%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Indo-Chinese</th><td class="num">0.08%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Central African</th><td class="num">0.07%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">165,612 of 165,688 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">EUtest13</span><span class="ctop">South Asian 83.4%</span></summary>
+<p class="muted note">Europe-oriented thirteen-component panel.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">83.38%</td><td class="bar" aria-hidden="true">█████████████████████····</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">8.01%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.49%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Med</th><td class="num">2.26%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">1.60%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Middle Eastern</th><td class="num">1.05%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East Euro</th><td class="num">0.68%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East African</th><td class="num">0.52%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">West African</th><td class="num">0.01%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">159,546 of 159,620 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">Jtest14</span><span class="ctop">South Asian 83.5%</span></summary>
+<p class="muted note">Fourteen components with a Jewish/Levantine axis.</p>
+<table><tbody>
+<tr><th scope="row">South Asian</th><td class="num">83.47%</td><td class="bar" aria-hidden="true">█████████████████████····</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">7.78%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">2.49%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Med</th><td class="num">2.09%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">1.57%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Middle Eastern</th><td class="num">0.91%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East Euro</th><td class="num">0.63%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Ashkenazim</th><td class="num">0.55%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East African</th><td class="num">0.51%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">159,546 of 159,620 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">TurkicK11</span><span class="ctop">Indian 75.9%</span></summary>
+<p class="muted note">Eleven components around Turkic/Central Asian groups.</p>
+<table><tbody>
+<tr><th scope="row">Indian</th><td class="num">75.88%</td><td class="bar" aria-hidden="true">███████████████████······</td></tr>
+<tr><th scope="row">West Asian</th><td class="num">7.93%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Turkic</th><td class="num">7.31%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Southeast Asian</th><td class="num">4.69%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Papuan</th><td class="num">2.79%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Sub-Saharan African</th><td class="num">0.72%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Northeast European</th><td class="num">0.68%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">111,963 of 112,117 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">KurdishK10</span><span class="ctop">Indian 57.5%</span></summary>
+<p class="muted note">Ten components around Kurdish/Near-Eastern groups.</p>
+<table><tbody>
+<tr><th scope="row">Indian</th><td class="num">57.55%</td><td class="bar" aria-hidden="true">██████████████···········</td></tr>
+<tr><th scope="row">Kurdish</th><td class="num">29.31%</td><td class="bar" aria-hidden="true">███████··················</td></tr>
+<tr><th scope="row">East-Asian</th><td class="num">10.78%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Sub-Saharan</th><td class="num">1.44%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">0.91%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">92,550 of 92,632 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">AncientNearEast13</span><span class="ctop">Ancestral-Indian 52.5%</span></summary>
+<p class="muted note">Ancient components: AASI, Iran-Neolithic, EHG and more.</p>
+<table><tbody>
+<tr><th scope="row">Ancestral-Indian</th><td class="num">52.54%</td><td class="bar" aria-hidden="true">█████████████············</td></tr>
+<tr><th scope="row">Iran-Neolithic</th><td class="num">37.19%</td><td class="bar" aria-hidden="true">█████████················</td></tr>
+<tr><th scope="row">Papuan</th><td class="num">4.13%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Southeast Asian</th><td class="num">2.71%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">EHG</th><td class="num">1.37%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Karitiana</th><td class="num">0.94%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Sub-Saharan</th><td class="num">0.60%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">0.52%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">35,628 of 35,648 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K7AMI</span><span class="ctop">Near Eastern 42.2%</span></summary>
+<p class="muted note">Ancient-model seven components; weak on modern South Asia.</p>
+<table><tbody>
+<tr><th scope="row">Near Eastern</th><td class="num">42.21%</td><td class="bar" aria-hidden="true">███████████··············</td></tr>
+<tr><th scope="row">Southeast Asian</th><td class="num">24.49%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">Oceanian</th><td class="num">15.93%</td><td class="bar" aria-hidden="true">████·····················</td></tr>
+<tr><th scope="row">Euro Hunter-Gatherer</th><td class="num">7.79%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Amerindian</th><td class="num">4.70%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">3.38%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Sub-Saharan</th><td class="num">1.50%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">96,932 of 101,647 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K8AMI</span><span class="ctop">South-Central Asian 55.9%</span></summary>
+<p class="muted note">Ancient-model eight components.</p>
+<table><tbody>
+<tr><th scope="row">South-Central Asian</th><td class="num">55.89%</td><td class="bar" aria-hidden="true">██████████████···········</td></tr>
+<tr><th scope="row">Southeast Asian</th><td class="num">23.29%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">Oceanian</th><td class="num">11.94%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Linearbandkeramik</th><td class="num">7.16%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Sub-Saharan</th><td class="num">0.81%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Amerindian</th><td class="num">0.65%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">0.26%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">96,932 of 101,647 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">MDLPK27</span><span class="ctop">Ancestral-South-Indian 62.4%</span></summary>
+<p class="muted note">Twenty-seven components with ancient and regional axes.</p>
+<table><tbody>
+<tr><th scope="row">Ancestral-South-Indian</th><td class="num">62.42%</td><td class="bar" aria-hidden="true">████████████████·········</td></tr>
+<tr><th scope="row">Gedrosia-Caucasian</th><td class="num">20.72%</td><td class="bar" aria-hidden="true">█████····················</td></tr>
+<tr><th scope="row">Kalash</th><td class="num">4.49%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Tibeto-Burman</th><td class="num">2.08%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">East-Siberean</th><td class="num">2.07%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Austronesian</th><td class="num">1.83%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Papuan-Australian</th><td class="num">1.50%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Arabic</th><td class="num">1.08%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Australo-Melanesian</th><td class="num">1.04%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">North-African</th><td class="num">0.82%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Central-African-Hunter-Catherers</th><td class="num">0.65%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Nilotic-Omotic</th><td class="num">0.58%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Central-African-Pygmean</th><td class="num">0.30%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Ancestral-Yayoi</th><td class="num">0.27%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">North-Circumpolar</th><td class="num">0.22%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Caucasian-Near-Eastern</th><td class="num">0.01%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">North-European-Baltic</th><td class="num">0.01%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">114,684 of 118,536 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">puntDNAL</span><span class="ctop">South Eurasian 69.7%</span></summary>
+<p class="muted note">Ancient components: South-Eurasian, Iran-Neolithic, steppe.</p>
+<table><tbody>
+<tr><th scope="row">South Eurasian</th><td class="num">69.71%</td><td class="bar" aria-hidden="true">█████████████████········</td></tr>
+<tr><th scope="row">Iran Neolithic</th><td class="num">19.13%</td><td class="bar" aria-hidden="true">█████····················</td></tr>
+<tr><th scope="row">EHG-Steppe</th><td class="num">4.96%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Anatolian Neolithic</th><td class="num">2.21%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Amerinidian</th><td class="num">1.31%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Siberian</th><td class="num">1.01%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Western HG</th><td class="num">0.83%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East Eurasian</th><td class="num">0.54%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Oceanian</th><td class="num">0.28%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">African HG</th><td class="num">0.01%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">38,450 of 38,496 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K47</span><span class="ctop">South-Indian 39.5%</span></summary>
+<p class="muted note">Forty-seven very fine regional components.</p>
+<table><tbody>
+<tr><th scope="row">South-Indian</th><td class="num">39.55%</td><td class="bar" aria-hidden="true">██████████···············</td></tr>
+<tr><th scope="row">Munda</th><td class="num">25.08%</td><td class="bar" aria-hidden="true">██████···················</td></tr>
+<tr><th scope="row">NW-Indian</th><td class="num">12.61%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Iranian</th><td class="num">10.23%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Pamirian</th><td class="num">6.59%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">South-Caucasian</th><td class="num">2.52%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Papuan</th><td class="num">1.45%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Tibeto-Burman</th><td class="num">0.58%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East-Med</th><td class="num">0.48%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Omotic</th><td class="num">0.37%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Meso-Amerind</th><td class="num">0.37%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Sahelian</th><td class="num">0.15%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East-African</th><td class="num">0.02%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">73,716 of 76,267 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K7M1</span><span class="ctop">SE Asia 46.7%</span></summary>
+<p class="muted note">Seven coarse components; unstable on this profile.</p>
+<table><tbody>
+<tr><th scope="row">SE Asia</th><td class="num">46.71%</td><td class="bar" aria-hidden="true">████████████·············</td></tr>
+<tr><th scope="row">Caspian Sea</th><td class="num">46.19%</td><td class="bar" aria-hidden="true">████████████·············</td></tr>
+<tr><th scope="row">North Africa &amp; Middle East</th><td class="num">3.55%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Africa</th><td class="num">3.55%</td><td class="bar" aria-hidden="true">█························</td></tr>
+</tbody></table>
+<p class="muted note">165,612 of 165,688 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K13M2</span><span class="ctop">India 100.0%</span></summary>
+<p class="muted note">Thirteen components; collapses to a single India term here.</p>
+<table><tbody>
+<tr><th scope="row">India</th><td class="num">99.97%</td><td class="bar" aria-hidden="true">█████████████████████████</td></tr>
+<tr><th scope="row">West Africa</th><td class="num">0.03%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East Africa</th><td class="num">0.02%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">165,612 of 165,688 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K14M1</span><span class="ctop">South Himalayas 84.6%</span></summary>
+<p class="muted note">Fourteen components with a South-Himalayan term.</p>
+<table><tbody>
+<tr><th scope="row">South Himalayas</th><td class="num">84.63%</td><td class="bar" aria-hidden="true">█████████████████████····</td></tr>
+<tr><th scope="row">Caspian Sea</th><td class="num">8.09%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Persic Gulf</th><td class="num">5.80%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Equatorial Africa</th><td class="num">1.48%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">165,612 of 165,688 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K18M4</span><span class="ctop">South Central Asia 64.3%</span></summary>
+<p class="muted note">Eighteen components with a South-Central-Asian term.</p>
+<table><tbody>
+<tr><th scope="row">South Central Asia</th><td class="num">64.31%</td><td class="bar" aria-hidden="true">████████████████·········</td></tr>
+<tr><th scope="row">Persian Gulf</th><td class="num">27.18%</td><td class="bar" aria-hidden="true">███████··················</td></tr>
+<tr><th scope="row">East Caspian</th><td class="num">6.59%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Equatorial Africa</th><td class="num">1.93%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">165,612 of 165,688 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">K25R1</span><span class="ctop">South Asia 79.5%</span></summary>
+<p class="muted note">Twenty-five components; two dominate here.</p>
+<table><tbody>
+<tr><th scope="row">South Asia</th><td class="num">79.48%</td><td class="bar" aria-hidden="true">████████████████████·····</td></tr>
+<tr><th scope="row">South Caspian</th><td class="num">19.53%</td><td class="bar" aria-hidden="true">█████····················</td></tr>
+<tr><th scope="row">Equatorial Africa</th><td class="num">1.01%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">165,612 of 165,688 SNPs matched.</p>
+</details>
+<details class="calc">
+<summary><span class="cname">MichalK25</span><span class="ctop">North Indian 60.6%</span></summary>
+<p class="muted note">Twenty-five components with many East-Asian axes.</p>
+<table><tbody>
+<tr><th scope="row">North Indian</th><td class="num">60.64%</td><td class="bar" aria-hidden="true">███████████████··········</td></tr>
+<tr><th scope="row">East Asian</th><td class="num">10.54%</td><td class="bar" aria-hidden="true">███······················</td></tr>
+<tr><th scope="row">Caucasian</th><td class="num">6.47%</td><td class="bar" aria-hidden="true">██·······················</td></tr>
+<tr><th scope="row">Kalash</th><td class="num">5.73%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Nasoic</th><td class="num">3.80%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Papuan</th><td class="num">3.59%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Taiwanese Aboriginal</th><td class="num">2.84%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Northeast Asian</th><td class="num">2.79%</td><td class="bar" aria-hidden="true">█························</td></tr>
+<tr><th scope="row">Arabic</th><td class="num">0.96%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">East African</th><td class="num">0.50%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">West African</th><td class="num">0.50%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Amazonian</th><td class="num">0.46%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">South Amerindian</th><td class="num">0.42%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Eskimoic</th><td class="num">0.40%</td><td class="bar" aria-hidden="true">·························</td></tr>
+<tr><th scope="row">Berberic</th><td class="num">0.38%</td><td class="bar" aria-hidden="true">·························</td></tr>
+</tbody></table>
+<p class="muted note">73,710 of 76,261 SNPs matched.</p>
+</details>
+</section>
+<section>
 <h2>Coverage</h2>
 <table>
-<caption>Raw file SNPs matched to each <button type="button" class="term" popovertarget="t48" style="anchor-name:--a48">calculator</button><span popover id="t48" class="def" style="position-anchor:--a48">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span>’s <button type="button" class="term" popovertarget="t49" style="anchor-name:--a49">reference panel</button><span popover id="t49" class="def" style="position-anchor:--a49">The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.</span>.</caption>
+<caption>Raw file SNPs matched to each <button type="button" class="term" popovertarget="t54" style="anchor-name:--a54">calculator</button><span popover id="t54" class="def" style="position-anchor:--a54">An admixture calculator: a reference panel plus a solver that fits your genotypes to that panel.</span>’s <button type="button" class="term" popovertarget="t55" style="anchor-name:--a55">reference panel</button><span popover id="t55" class="def" style="position-anchor:--a55">The pre-computed allele frequencies from named populations that the calculator fits your genotypes against.</span>.</caption>
 <thead><tr><th scope="col">Model</th><th scope="col" class="num">Matched</th><th scope="col" class="num">Panel</th><th scope="col" class="num">Coverage</th></tr></thead>
 <tbody>
 <tr><th scope="row"><button type="button" class="term" popovertarget="t21" style="anchor-name:--a21">HarappaWorld</button><span popover id="t21" class="def" style="position-anchor:--a21">An admixture calculator with 16 components and a panel aimed at South Asian ancestry.</span></th><td class="num">188,097</td><td class="num">188,173</td><td class="num">100.0%</td></tr>
@@ -172,8 +581,8 @@ footer { padding-bottom: 20px; font-size: 0.8125rem; color: var(--muted); }
 </section>
 <section>
 <h2>Method and limits</h2>
-<p>Maximum-likelihood fit (stevenliuyi/admix, <button type="button" class="term" popovertarget="t50" style="anchor-name:--a50">GPL-3.0</button><span popover id="t50" class="def" style="position-anchor:--a50">The free software licence the admix program is released under.</span>) to fixed reference panels. Not a formal <button type="button" class="term" popovertarget="t51" style="anchor-name:--a51">ADMIXTURE</button><span popover id="t51" class="def" style="position-anchor:--a51">The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</span> run: no <button type="button" class="term" popovertarget="t52" style="anchor-name:--a52">cross-validation</button><span popover id="t52" class="def" style="position-anchor:--a52">Holding out part of the data to test overfitting; ADMIXTURE uses it to pick the number of components.</span>, no error bars.</p>
-<p class="muted">Direction and rough size hold. Small <button type="button" class="term" popovertarget="t53" style="anchor-name:--a53">East Eurasian</button><span popover id="t53" class="def" style="position-anchor:--a53">Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</span> components (<button type="button" class="term" popovertarget="t54" style="anchor-name:--a54">Siberian</button><span popover id="t54" class="def" style="position-anchor:--a54">HarappaWorld component associated with Siberia and northern Asia.</span>, <button type="button" class="term" popovertarget="t55" style="anchor-name:--a55">Southeast-Asian</button><span popover id="t55" class="def" style="position-anchor:--a55">HarappaWorld component associated with Southeast Asia.</span>, <button type="button" class="term" popovertarget="t56" style="anchor-name:--a56">Papuan</button><span popover id="t56" class="def" style="position-anchor:--a56">HarappaWorld component peaking in Papuan and Melanesian groups, the far eastern edge of the Old World.</span>, <button type="button" class="term" popovertarget="t57" style="anchor-name:--a57">Beringian</button><span popover id="t57" class="def" style="position-anchor:--a57">HarappaWorld component tied to the ancient population that crossed into the Americas and to Chukotko-Kamchatkan groups.</span>) are likely noise. The <button type="button" class="term" popovertarget="t58" style="anchor-name:--a58">ANI</button><span popover id="t58" class="def" style="position-anchor:--a58">Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</span>-<button type="button" class="term" popovertarget="t59" style="anchor-name:--a59">ASI</button><span popover id="t59" class="def" style="position-anchor:--a59">Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</span> split reads <button type="button" class="term" popovertarget="t60" style="anchor-name:--a60">component</button><span popover id="t60" class="def" style="position-anchor:--a60">One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.</span> totals, not an <button type="button" class="term" popovertarget="t61" style="anchor-name:--a61">f-statistic</button><span popover id="t61" class="def" style="position-anchor:--a61">A formal test of shared drift between populations, as in the f3 and f4 statistics of Reich-style studies.</span>.</p>
+<p>Maximum-likelihood fit (stevenliuyi/admix, <button type="button" class="term" popovertarget="t56" style="anchor-name:--a56">GPL-3.0</button><span popover id="t56" class="def" style="position-anchor:--a56">The free software licence the admix program is released under.</span>) to fixed reference panels. Not a formal <button type="button" class="term" popovertarget="t57" style="anchor-name:--a57">ADMIXTURE</button><span popover id="t57" class="def" style="position-anchor:--a57">The standard program for estimating ancestry proportions. It fits all samples jointly and reports cross-validation error.</span> run: no <button type="button" class="term" popovertarget="t58" style="anchor-name:--a58">cross-validation</button><span popover id="t58" class="def" style="position-anchor:--a58">Holding out part of the data to test overfitting; ADMIXTURE uses it to pick the number of components.</span>, no error bars.</p>
+<p class="muted">Direction and rough size hold. Small <button type="button" class="term" popovertarget="t59" style="anchor-name:--a59">East Eurasian</button><span popover id="t59" class="def" style="position-anchor:--a59">Group name on this page for the components coming from the east: Siberian, Southeast-Asian, Papuan, Northeast-Asian and Beringian.</span> components (<button type="button" class="term" popovertarget="t60" style="anchor-name:--a60">Siberian</button><span popover id="t60" class="def" style="position-anchor:--a60">HarappaWorld component associated with Siberia and northern Asia.</span>, <button type="button" class="term" popovertarget="t61" style="anchor-name:--a61">Southeast-Asian</button><span popover id="t61" class="def" style="position-anchor:--a61">HarappaWorld component associated with Southeast Asia.</span>, <button type="button" class="term" popovertarget="t62" style="anchor-name:--a62">Papuan</button><span popover id="t62" class="def" style="position-anchor:--a62">HarappaWorld component peaking in Papuan and Melanesian groups, the far eastern edge of the Old World.</span>, <button type="button" class="term" popovertarget="t63" style="anchor-name:--a63">Beringian</button><span popover id="t63" class="def" style="position-anchor:--a63">HarappaWorld component tied to the ancient population that crossed into the Americas and to Chukotko-Kamchatkan groups.</span>) are likely noise. The <button type="button" class="term" popovertarget="t64" style="anchor-name:--a64">ANI</button><span popover id="t64" class="def" style="position-anchor:--a64">Ancestral North Indian. One of the two source populations Reich et al. (2009) used to model South Asian ancestry; carries more West Eurasian-related ancestry.</span>-<button type="button" class="term" popovertarget="t65" style="anchor-name:--a65">ASI</button><span popover id="t65" class="def" style="position-anchor:--a65">Ancestral South Indian. The other source population; not closely related to any group outside the subcontinent.</span> split reads <button type="button" class="term" popovertarget="t66" style="anchor-name:--a66">component</button><span popover id="t66" class="def" style="position-anchor:--a66">One ancestral group in a calculator’s model. Components are statistical axes, not named ancient peoples, and they are correlated.</span> totals, not an <button type="button" class="term" popovertarget="t67" style="anchor-name:--a67">f-statistic</button><span popover id="t67" class="def" style="position-anchor:--a67">A formal test of shared drift between populations, as in the f3 and f4 statistics of Reich-style studies.</span>.</p>
 </section>
 <section>
 <details class="glossary">
