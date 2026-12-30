@@ -2,7 +2,7 @@
 layout: post
 title: "What my DNA actually says"
 date: 2026-12-30
-published: true
+published: false
 description: "I ran my old 23andMe raw file through 27 public admixture calculators locally and built a small, self-contained page to read the result. The first of a few artifact-led posts."
 note: >
   This is the first of what I'm calling artifact-led posts. Instead of writing
