@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Download LIGHT for Mac</title>
+    <style>
+      html, body { height: 100%; margin: 0; background: #000; color: rgba(255, 255, 255, 0.86); }
+      body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; text-align: center; font: 18px/1.5 Georgia, serif; }
+      h1 { margin: 0; font-weight: 400; font-size: 44px; letter-spacing: 0.02em; color: #fff; }
+      p { margin: 0; }
+      a { color: #fff; text-underline-offset: 3px; }
+      .small { font-size: 15px; color: rgba(255, 255, 255, 0.6); }
+    </style>
+  </head>
+  <body>
+    <h1>LIGHT</h1>
+    <p id="status">Finding the latest Mac download…</p>
+    <p><a id="link" href="https://github.com/skyfallsin/skyfallsin.github.io/releases">Download for Mac</a></p>
+    <p class="small"><a href="../">Play in your browser instead</a></p>
+    <script>
+      // The Mac app is too large for this site, so it lives in GitHub releases.
+      // Find the newest LIGHT release and start its disk image downloading.
+      const repo = "skyfallsin/skyfallsin.github.io";
+      const status = document.querySelector("#status");
+      const link = document.querySelector("#link");
+      fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((releases) => {
+          for (const release of releases) {
+            if (release.draft || release.prerelease || !/^light-v/.test(release.tag_name)) continue;
+            const dmg = (release.assets || []).find((a) => /\.dmg$/i.test(a.name));
+            if (!dmg) continue;
+            link.href = dmg.browser_download_url;
+            link.textContent = `Download ${release.name || "LIGHT for Mac"}`;
+            status.textContent = `Your download should start now (${Math.round(dmg.size / 1048576)} MB).`;
+            location.href = dmg.browser_download_url;
+            return;
+          }
+          return Promise.reject("no release");
+        })
+        .catch(() => { status.textContent = "Get the Mac app from the releases page."; });
+    </script>
+    <noscript><p class="small">Open the link above and pick the newest LIGHT release.</p></noscript>
+  </body>
+</html>
