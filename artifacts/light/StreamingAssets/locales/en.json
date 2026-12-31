@@ -8,6 +8,7 @@
     "continue_touch": "Tap to continue.",
     "headphones": "Best with headphones.",
     "rotate_phone": "Turn your phone sideways.",
+    "rotate_tablet": "Turn your tablet sideways.",
     "rotate_done": "Perfect.",
     "you_are_here": "You are here",
     "back_to_present": "←  Back to the present",
@@ -23,7 +24,7 @@
   "opening": [
     {
       "title": "",
-      "body": "Light particles travel at {speed_of_light} per second. If that light was made far away from Earth, it takes a while to reach us.",
+      "body": "Light particles travel at {speed_of_light} per second. If that light was made far away from Earth, it takes quite a while to reach us.",
       "credit": ""
     },
     {

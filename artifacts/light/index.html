@@ -129,18 +129,19 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
-      // Phones in portrait: ask for a turn, confirm it, then carry on. The
+      // Phones and tablets in portrait: ask for a turn, confirm it, then carry on. The
       // player starts only in landscape, because its layout is fixed to the
       // shape of the screen it starts on.
       const gate = document.querySelector("#gate");
       const gateText = document.querySelector("#gate-text");
       const gateNote = document.querySelector("#gate-note");
-      let ui = { rotate_phone: "Turn your phone sideways.", rotate_done: "Perfect.", headphones: "Best with headphones." };
-      const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+      let ui = { rotate_phone: "Turn your phone sideways.", rotate_tablet: "Turn your tablet sideways.", rotate_done: "Perfect.", headphones: "Best with headphones." };
+      const isPhone = matchMedia("(pointer: coarse)").matches;
+      const isTablet = isPhone && Math.min(screen.width, screen.height) >= 600;
       const isPortrait = () => innerHeight > innerWidth;
       let gateTimer = 0, started = false, startUnity = () => {};
       function paintGate() {
-        gateText.textContent = gate.classList.contains("done") ? ui.rotate_done : ui.rotate_phone;
+        gateText.textContent = gate.classList.contains("done") ? ui.rotate_done : (isTablet ? ui.rotate_tablet : ui.rotate_phone);
         gateNote.textContent = ui.headphones;
       }
       function checkGate() {
