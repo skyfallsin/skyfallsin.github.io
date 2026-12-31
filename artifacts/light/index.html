@@ -123,8 +123,26 @@
       <div id="loading-title">LIGHT</div>
       <div id="bar-wrap"><div id="bar"></div></div>
     </div>
-    <script src="Build/WebGL.loader.js"></script>
     <script>
+      // Pradeep's own page analytics (PostHog): a page view and a few journey
+      // milestones. No session recording and no click capture.
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_XFabNdXACfGtrBue65oahEdAe0Y0aSr96N4ZNSBL1NP', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-11-30',
+        autocapture: false,
+        disable_session_recording: true, enable_heatmaps: false,
+      });
+      posthog.register({ app: 'light', light_build: 'b75ca03622' });
+      window.__lightTrack = (name, json) => {
+        let props = {};
+        try { props = JSON.parse(json || '{}'); } catch {}
+        try { posthog.capture(name, props); } catch {}
+      };
+    </script>
+    <script src="Build/WebGL.loader.js?v=b75ca03622"></script>
+    <script>
+      const loadStarted = performance.now();
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
@@ -148,6 +166,7 @@
         if (!isPhone) return;
         clearTimeout(gateTimer);
         if (isPortrait()) {
+          if (!gate.classList.contains("on")) window.__lightTrack("light_rotate_prompt", "{}");
           gate.classList.remove("done");
           gate.classList.add("on");
           gate.style.opacity = "1";
@@ -157,6 +176,7 @@
         if (!started) { started = true; startUnity(); }
         if (!gate.classList.contains("on")) return;
         gate.classList.add("done");
+        window.__lightTrack("light_rotated", "{}");
         paintGate();
         gateTimer = setTimeout(() => {
           gate.style.opacity = "0";
@@ -219,9 +239,9 @@
 
       startUnity = () => createUnityInstance(canvas, {
         arguments: [],
-        dataUrl: "Build/WebGL.data.unityweb",
-        frameworkUrl: "Build/WebGL.framework.js.unityweb",
-        codeUrl: "Build/WebGL.wasm.unityweb",
+        dataUrl: "Build/WebGL.data.unityweb?v=b75ca03622",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=b75ca03622",
+        codeUrl: "Build/WebGL.wasm.unityweb?v=b75ca03622",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Pradeep Elankumaran",
         productName: "LIGHT",
@@ -229,6 +249,7 @@
       }, (progress) => {
         bar.style.width = Math.round(progress * 100) + "%";
       }).then(() => {
+        window.__lightTrack("light_loaded", JSON.stringify({ seconds: Math.round((performance.now() - loadStarted) / 100) / 10, touch: matchMedia("(pointer: coarse)").matches }));
         loading.style.opacity = "0";
         setTimeout(() => loading.remove(), 450);
         canvas.focus();
@@ -238,7 +259,7 @@
 
       if (isPhone && isPortrait()) {
         // Warm the browser cache while waiting for the turn.
-        for (const file of ["data", "framework.js", "wasm"]) fetch(`Build/WebGL.${file}.unityweb`).catch(() => {});
+        for (const file of ["data", "framework.js", "wasm"]) fetch(`Build/WebGL.${file}.unityweb?v=b75ca03622`).catch(() => {});
         checkGate();
       } else {
         started = true;
