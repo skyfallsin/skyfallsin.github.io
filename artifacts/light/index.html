@@ -133,14 +133,14 @@
         autocapture: false,
         disable_session_recording: true, enable_heatmaps: false,
       });
-      posthog.register({ app: 'light', light_build: 'c1123e734e' });
+      posthog.register({ app: 'light', light_build: '52fc3aaf73' });
       window.__lightTrack = (name, json) => {
         let props = {};
         try { props = JSON.parse(json || '{}'); } catch {}
         try { posthog.capture(name, props); } catch {}
       };
     </script>
-    <script src="Build/WebGL.loader.js?v=c1123e734e"></script>
+    <script src="Build/WebGL.loader.js?v=52fc3aaf73"></script>
     <script>
       const loadStarted = performance.now();
       if ("serviceWorker" in navigator) {
@@ -239,9 +239,9 @@
 
       startUnity = () => createUnityInstance(canvas, {
         arguments: [],
-        dataUrl: "Build/WebGL.data.unityweb?v=c1123e734e",
-        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=c1123e734e",
-        codeUrl: "Build/WebGL.wasm.unityweb?v=c1123e734e",
+        dataUrl: "Build/WebGL.data.unityweb?v=52fc3aaf73",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb?v=52fc3aaf73",
+        codeUrl: "Build/WebGL.wasm.unityweb?v=52fc3aaf73",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Pradeep Elankumaran",
         productName: "LIGHT",
@@ -259,7 +259,7 @@
 
       if (isPhone && isPortrait()) {
         // Warm the browser cache while waiting for the turn.
-        for (const file of ["data", "framework.js", "wasm"]) fetch(`Build/WebGL.${file}.unityweb?v=c1123e734e`).catch(() => {});
+        for (const file of ["data", "framework.js", "wasm"]) fetch(`Build/WebGL.${file}.unityweb?v=52fc3aaf73`).catch(() => {});
         checkGate();
       } else {
         started = true;
