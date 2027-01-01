@@ -11,6 +11,9 @@
     "rotate_tablet": "Turn your tablet sideways.",
     "rotate_done": "Perfect.",
     "you_are_here": "You are here",
+    "pause": "Pause",
+    "paused": "Light is paused",
+    "resume": "Resume",
     "back_to_present": "←  Back to the present",
     "speed_imperial": "186,000 miles",
     "speed_metric": "300,000 kilometers"
